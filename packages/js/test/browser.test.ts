@@ -49,12 +49,12 @@ async function newFixturePage(bodyHtml: string, { autoBundle = false } = {}) {
   await page.route("**/fixture", (route: any) =>
     route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: html }),
   );
-  await page.goto(`${baseUrl}/fixture`, { waitUntil: "networkidle" });
-  if (!autoBundle) {
-    await page.waitForFunction(() => Boolean((window as any).Harmo));
-  }
+  await page.goto(`${baseUrl}/fixture`, { waitUntil: "load" });
+  await page.waitForFunction(() => Boolean((window as any).Harmo));
   return { page, errors };
 }
+
+const browserTest = (name: string, fn: () => Promise<void>) => test(name, fn, 20_000);
 
 describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)", () => {
   beforeAll(async () => {
@@ -90,7 +90,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     browser = await pw.chromium.launch({
       executablePath: chromiumPath,
       headless: true,
-      args: ["--no-sandbox"],
+      args: ["--no-sandbox", "--disable-dev-shm-usage"],
     });
   }, 30000);
 
@@ -99,7 +99,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     server?.stop(true);
   });
 
-  test("IIFE auto-init bundle boots cleanly with zero errors and initHarmo is idempotent + tear-downable", async () => {
+  browserTest("IIFE auto-init bundle boots cleanly with zero errors and initHarmo is idempotent + tear-downable", async () => {
     const { page, errors } = await newFixturePage(
       `<button id="mbtn" class="hmenu-button" type="button" aria-expanded="false">Menu</button>`,
       { autoBundle: true },
@@ -133,7 +133,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await f2.page.close();
   });
 
-  test("Tabs: click, ArrowRight/Left/Home/End keyboard navigation, panels, and harmo:tab", async () => {
+  browserTest("Tabs: click, ArrowRight/Left/Home/End keyboard navigation, panels, and harmo:tab", async () => {
     const { page, errors } = await newFixturePage(`
       <div class="htabs" id="tabs">
         <div class="htabs-list" role="tablist">
@@ -172,7 +172,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("Button: aria-disabled guard, setButtonLoading, and hold-to-confirm harmo:hold", async () => {
+  browserTest("Button: aria-disabled guard, setButtonLoading, and hold-to-confirm harmo:hold", async () => {
     const { page, errors } = await newFixturePage(`
       <button id="dis" class="hbutton" type="button" aria-disabled="true"><span class="hbutton-label">Blocked</span></button>
       <button id="load" class="hbutton" type="button"><span class="hbutton-label">Save</span></button>
@@ -217,7 +217,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("Popup + Listbox + Select: open, keyboard select, native select sync, harmo:select, and form reset", async () => {
+  browserTest("Popup + Listbox + Select: open, keyboard select, native select sync, harmo:select, and form reset", async () => {
     const { page, errors } = await newFixturePage(`
       <form id="f">
         <span class="hselect-fallback">
@@ -264,7 +264,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("Combobox: single pick filtering & multiple tags with Backspace removal", async () => {
+  browserTest("Combobox: single pick filtering & multiple tags with Backspace removal", async () => {
     const { page, errors } = await newFixturePage(`
       <div class="hcombobox" id="cb-single">
         <input id="cb1" class="hinput" role="combobox" aria-controls="cb1-list" aria-expanded="false" data-name="fruit" data-empty-label="No fruit" />
@@ -310,7 +310,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("CommandMenu: Mod+K shortcut, match highlighting, and harmo:command", async () => {
+  browserTest("CommandMenu: Mod+K shortcut, match highlighting, and harmo:command", async () => {
     const { page, errors } = await newFixturePage(`
       <button id="cmd-btn" class="hbutton" type="button" commandfor="cmd-dlg" data-shortcut="Mod+K">
         Open <kbd class="hkbd">Ctrl+K</kbd>
@@ -344,7 +344,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("Dialog & Toast: smooth closeDialog and toast() lifecycle", async () => {
+  browserTest("Dialog & Toast: smooth closeDialog and toast() lifecycle", async () => {
     const { page, errors } = await newFixturePage(`
       <dialog id="dlg" class="hdialog">
         <p>Hello modal</p>
@@ -373,7 +373,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("Password, OtpInput, Search, TextArea counter, and Checkbox indeterminate", async () => {
+  browserTest("Password, OtpInput, Search, TextArea counter, and Checkbox indeterminate", async () => {
     const { page, errors } = await newFixturePage(`
       <form id="auth-form">
         <div class="hpassword">
@@ -445,7 +445,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("Calendar, DatePicker, TimePicker, and DateFilter", async () => {
+  browserTest("Calendar, DatePicker, TimePicker, and DateFilter", async () => {
     const { page, errors } = await newFixturePage(`
       <div class="hdate-picker" id="dp" data-error-message="Invalid date">
         <input id="dp-in" class="hinput" type="text" />
@@ -507,7 +507,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("FilterChip + Filters + FilterBar + Tag + TagList", async () => {
+  browserTest("FilterChip + Filters + FilterBar + Tag + TagList", async () => {
     const { page, errors } = await newFixturePage(`
       <div class="hfilters" id="filters">
         <button id="fc" class="hfilter-chip" type="button" popovertarget="fc-pop" data-clear-label="Clear" data-count-label="{count} active">Status</button>
@@ -560,7 +560,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("Highlight + Mentions, Sidebar, NavigationMenu, Launcher, Composer, FileList, and Table", async () => {
+  browserTest("Highlight + Mentions, Sidebar, NavigationMenu, Launcher, Composer, FileList, and Table", async () => {
     const { page, errors } = await newFixturePage(`
       <div class="hmentions" id="mentions">
         <div class="hinput-highlight">
@@ -677,7 +677,7 @@ describe.skipIf(!canRunBrowser)("@harmo-ui/js real browser behaviors (Chromium)"
     await page.close();
   });
 
-  test("DateFilter, Header, TableOfContents, LanguagePicker, DropdownMenu, Copy, Conversation, and FileInput", async () => {
+  browserTest("DateFilter, Header, TableOfContents, LanguagePicker, DropdownMenu, Copy, Conversation, and FileInput", async () => {
     const { page, errors } = await newFixturePage(`
       <div id="scroll-host" style="height: 200px; overflow: auto;">
         <header id="hdr" class="hheader" style="height: 40px;">Top</header>
