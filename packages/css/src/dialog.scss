@@ -133,8 +133,9 @@
 }
 
 // The page behind stays where it is while a dialog is open. A page that
-// scrolls as a whole, where scrollbars take room, can set scrollbar-gutter:
-// stable on its root, so it doesn't shift as the scrollbar goes and comes back.
+// scrolls as a whole, where scrollbars take room, keeps the scrollbar's room
+// with scrollbar-gutter: stable on its root, which base.css sets, so it doesn't
+// shift as the scrollbar goes and comes back.
 :root:has(.hdialog:modal) {
   overflow: hidden;
 }

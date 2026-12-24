@@ -116,7 +116,10 @@ close it with `close(value)` instead.
   both. Where the window is narrower than 68rem, the aside goes below the body,
   the drawer scrolls as a whole, and its header and footer stay in view.
 - The page behind is dimmed by `--harmo-dialog-backdrop-color`, as a Dialog's
-  is, and doesn't scroll while it's open.
+  is, and doesn't scroll while it's open. Where scrollbars take room, as on
+  Windows and Linux, `scrollbar-gutter: stable` on the page's root, which
+  `base.css` sets, keeps it from shifting as the scrollbar goes and comes
+  back.
 - It slides in from its edge in 300ms (`--harmo-duration-slow`), since it
   crosses its whole width, and slides out in 150ms before it closes, both on
   `--harmo-ease-out-cubic`. With reduced motion, it fades in over 200ms and

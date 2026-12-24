@@ -182,7 +182,9 @@
   }
 }
 
-// The page behind stays where it is while a drawer is open.
+// The page behind stays where it is while a drawer is open. As with a dialog,
+// scrollbar-gutter: stable on the root, which base.css sets, keeps it from
+// shifting as the scrollbar goes and comes back.
 :root:has(.hdrawer:modal) {
   overflow: hidden;
 }

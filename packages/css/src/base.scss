@@ -4,8 +4,18 @@
 // color, and background, with no margin around it, so a Header's frosted bar
 // and every component sit on Harmo's background, in light and dark mode. Load
 // it once, after tokens.css or index.css. :where() gives it no specificity, so
-// any rule of yours for body wins. Keeping a Footer at the bottom of a short
-// page is the page's layout, so it's in footer.md, not here.
+// any rule of yours for html or body wins. Keeping a Footer at the bottom of a
+// short page is the page's layout, so it's in footer.md, not here.
+
+// Room for the page's scrollbar even when there's nothing to scroll, where
+// scrollbars take room, as on Windows and Linux, so the page doesn't shift
+// sideways between a long page and a short one, or as a Dialog or Drawer
+// opens and hides it. An app whose page never scrolls, only its panes, can
+// set scrollbar-gutter: auto on html, so no empty strip is left at its side.
+:where(html) {
+  scrollbar-gutter: stable;
+}
+
 :where(body) {
   margin: 0;
 

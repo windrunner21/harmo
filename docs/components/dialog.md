@@ -110,9 +110,10 @@ holds the page until it's closed. For a small panel beside its trigger, use a
 - The footer holds its actions at its end, 10px apart (`--harmo-space-xs`),
   20px below the body.
 - The page behind is dimmed by `--harmo-dialog-backdrop-color`, and doesn't
-  scroll while it's open. A page that scrolls as a whole, where scrollbars take
-  room, can set `scrollbar-gutter: stable` on its root, so it doesn't shift as
-  the scrollbar goes and comes back.
+  scroll while it's open. Where scrollbars take room, as on Windows and Linux,
+  a page that scrolls as a whole keeps the scrollbar's room with
+  `scrollbar-gutter: stable` on its root, which `base.css` sets, so it doesn't
+  shift as the scrollbar goes and comes back.
 - It opens in 200ms, growing from 95% as it fades in, and fades out in 150ms
   where it is, then closes. With reduced motion, it fades without growing.
 - Closing, it stays open while `data-closing` fades it, then closes, as a
