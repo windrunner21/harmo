@@ -1,12 +1,48 @@
 # Changelog
 
-What changed in each release of Harmo's three packages, `@harmo-ui/css`,
-`@harmo-ui/react`, and `harmo-ui`, which are released together, at the same
+What changed in each release of Harmo's four packages, `@harmo-ui/css`,
+`@harmo-ui/js`, `@harmo-ui/react`, and `harmo-ui`, which are released together, at the same
 version. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/): until 1.0, a
 minor version may change an API, and says how to upgrade when it does.
 
 ## [Unreleased]
+
+## [0.9.3] - 2026-12-24
+
+Harmo's behavior scripts as a standalone zero-dependency package,
+`@harmo-ui/js`, and a page that stops shifting sideways when its scrollbar
+comes and goes.
+
+### Added
+
+- **`@harmo-ui/js`**: zero-dependency vanilla JavaScript behaviors for all 42
+  interactive Harmo components, for plain HTML, server-rendered apps, and any
+  framework. Ships as tree-shakeable ES modules and CommonJS (`@harmo-ui/js`,
+  per-component subpaths such as `@harmo-ui/js/tabs`, and `@harmo-ui/js/auto`)
+  plus a minified browser bundle (`dist/harmo.min.js`). `initHarmo(root)` tracks
+  initialized elements so calling it again after partial DOM swaps is safe,
+  returns a cleanup function, dispatches `harmo:*` events, and builds in no
+  text.
+
+### Changed
+
+- `base.css` keeps room for the page's scrollbar when there's nothing to
+  scroll, `scrollbar-gutter: stable` on `html`, where scrollbars take room,
+  as on Windows and Linux. The page no longer shifts sideways between a long
+  page and a short one, or as a Dialog or Drawer opens and hides the
+  scrollbar. In an app whose page never scrolls, only its panes, that room is
+  an empty strip at its side; turn it off there.
+
+  ```css
+  html {
+    scrollbar-gutter: auto;
+  }
+  ```
+
+- The HTML playground (`examples/html`) now runs on `@harmo-ui/js` directly
+  rather than duplicated per-page scripts, keeping one source of truth for
+  Harmo's vanilla behaviors.
 
 ## [0.9.2] - 2026-11-26
 
@@ -3235,7 +3271,8 @@ CSS and React, and `npx harmo-ui add`.
 - `harmo-ui`: `npx harmo-ui add <component>`, which copies components, with
   their styles and what they need, into a project.
 
-[Unreleased]: https://github.com/windrunner21/harmo/compare/v0.9.2...HEAD
+[Unreleased]: https://github.com/windrunner21/harmo/compare/v0.9.3...HEAD
+[0.9.3]: https://github.com/windrunner21/harmo/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/windrunner21/harmo/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/windrunner21/harmo/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/windrunner21/harmo/compare/v0.8.1...v0.9.0

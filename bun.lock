@@ -27,7 +27,7 @@
     },
     "packages/cli": {
       "name": "harmo-ui",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "bin": {
         "harmo-ui": "dist/harmo.js",
       },
@@ -47,11 +47,18 @@
     },
     "packages/css": {
       "name": "@harmo-ui/css",
-      "version": "0.9.2",
+      "version": "0.9.3",
+    },
+    "packages/js": {
+      "name": "@harmo-ui/js",
+      "version": "0.9.3",
+      "devDependencies": {
+        "typescript": "^5",
+      },
     },
     "packages/react": {
       "name": "@harmo-ui/react",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "devDependencies": {
         "@types/react": "^19",
         "@types/react-dom": "^19",
@@ -85,6 +92,8 @@
     "@dnd-kit/utilities": ["@dnd-kit/utilities@3.2.2", "", { "dependencies": { "tslib": "^2.0.0" }, "peerDependencies": { "react": ">=16.8.0" } }, "sha512-+MKAJEOfaBe5SmV6t34p80MMKhjvUz0vRrvVJbPT0WElzaOJ/1xs+D+KDv+tD/NE5ujfrChEcshd4fLn0wpiqg=="],
 
     "@harmo-ui/css": ["@harmo-ui/css@workspace:packages/css"],
+
+    "@harmo-ui/js": ["@harmo-ui/js@workspace:packages/js"],
 
     "@harmo-ui/react": ["@harmo-ui/react@workspace:packages/react"],
 
