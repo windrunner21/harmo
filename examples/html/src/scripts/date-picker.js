@@ -75,7 +75,31 @@
     return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
   };
 
-  for (const picker of document.querySelectorAll(".hdate-picker")) {
+  // Standard date pickers run on @harmo-ui/js; this demo harness handles only
+  // the natural-language ("today", "tomorrow at 3pm") / date-time demos and
+  // form-submit status previews.
+  for (const form of document.querySelectorAll("form[data-example-send]")) {
+    const picker = form.querySelector(".hdate-picker:not([data-no-script])");
+    if (!picker) continue;
+    const hidden = picker.querySelector('input[type="hidden"]');
+    const status = form.querySelector('[role="status"]');
+    if (!hidden || !status) continue;
+    let held = hidden.value || null;
+    picker.addEventListener("harmo:date", (event) => {
+      if (event.detail.value !== held) {
+        status.hidden = true;
+        status.textContent = "";
+      }
+      held = event.detail.value;
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      status.textContent = `Sent ${new FormData(form).get(hidden.name)}`;
+      status.hidden = false;
+    });
+  }
+
+  for (const picker of document.querySelectorAll(".hdate-picker[data-no-script]")) {
     const input = picker.querySelector(".hinput");
     const button = picker.querySelector(".hbutton");
     const hidden = picker.querySelector('input[type="hidden"]');

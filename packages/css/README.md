@@ -53,6 +53,7 @@ For another accent color, set `data-harmo-accent` on `<html>` or any section:
 `mono`, which is black, or near-white in dark mode. `index.css` includes the
 accents; otherwise load `accents.css` after `tokens.css`.
 
+For interactive components without React, add [`@harmo-ui/js`](https://www.npmjs.com/package/@harmo-ui/js).
 For React, use [`@harmo-ui/react`](https://www.npmjs.com/package/@harmo-ui/react).
 
 ## SCSS source

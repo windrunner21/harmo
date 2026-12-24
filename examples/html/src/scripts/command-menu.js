@@ -61,7 +61,9 @@
       .filter(Boolean)
       .join("+");
 
-  for (const menu of document.querySelectorAll(".hcommand-menu")) {
+  // Standard command menus run on @harmo-ui/js; this demo harness handles only
+  // the async simulated server-search example ([data-example-found]).
+  for (const menu of document.querySelectorAll(".hcommand-menu[data-no-script]")) {
     const listbox = menu.querySelector(".hlistbox");
     const input = listbox && document.querySelector(`input[role="combobox"][aria-controls="${listbox.id}"]`);
     if (!input) continue;
@@ -126,7 +128,7 @@
     };
 
     // listbox.js highlights; this asks it to.
-    const highlight = (option) => listbox.dispatchEvent(new CustomEvent("example-highlight", { detail: option }));
+    const highlight = (option) => listbox.dispatchEvent(new CustomEvent("harmo:highlight", { detail: option }));
     const first = () => listbox.querySelector('.hoption:not([aria-disabled="true"], [hidden], .hoption-group[hidden] .hoption)');
 
     const isOpen = () => (popup ? popup.matches(":popover-open") : dialog.open);

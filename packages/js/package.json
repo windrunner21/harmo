@@ -1,0 +1,516 @@
+{
+  "name": "@harmo-ui/js",
+  "version": "0.9.3",
+  "description": "Zero-dependency vanilla JavaScript behaviors for Harmo: the same interactions and accessibility as @harmo-ui/react, for plain HTML, server-rendered apps, and any framework.",
+  "license": "MIT",
+  "author": "Imran Hajiyev",
+  "homepage": "https://harmo-ui.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/windrunner21/harmo.git",
+    "directory": "packages/js"
+  },
+  "bugs": "https://github.com/windrunner21/harmo/issues",
+  "keywords": [
+    "harmo",
+    "ui",
+    "components",
+    "vanilla-js",
+    "accessibility",
+    "design-system"
+  ],
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "dist/*": [
+        "./dist/*"
+      ],
+      "package.json": [
+        "./package.json"
+      ],
+      "*": [
+        "./dist/cjs/*.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      },
+      "default": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      }
+    },
+    "./auto": {
+      "import": {
+        "types": "./dist/esm/auto.d.ts",
+        "default": "./dist/esm/auto.js"
+      },
+      "require": {
+        "types": "./dist/cjs/auto.d.ts",
+        "default": "./dist/cjs/auto.js"
+      }
+    },
+    "./button": {
+      "import": {
+        "types": "./dist/esm/button.d.ts",
+        "default": "./dist/esm/button.js"
+      },
+      "require": {
+        "types": "./dist/cjs/button.d.ts",
+        "default": "./dist/cjs/button.js"
+      }
+    },
+    "./calendar": {
+      "import": {
+        "types": "./dist/esm/calendar.d.ts",
+        "default": "./dist/esm/calendar.js"
+      },
+      "require": {
+        "types": "./dist/cjs/calendar.d.ts",
+        "default": "./dist/cjs/calendar.js"
+      }
+    },
+    "./checkbox": {
+      "import": {
+        "types": "./dist/esm/checkbox.d.ts",
+        "default": "./dist/esm/checkbox.js"
+      },
+      "require": {
+        "types": "./dist/cjs/checkbox.d.ts",
+        "default": "./dist/cjs/checkbox.js"
+      }
+    },
+    "./combobox": {
+      "import": {
+        "types": "./dist/esm/combobox.d.ts",
+        "default": "./dist/esm/combobox.js"
+      },
+      "require": {
+        "types": "./dist/cjs/combobox.d.ts",
+        "default": "./dist/cjs/combobox.js"
+      }
+    },
+    "./command-menu": {
+      "import": {
+        "types": "./dist/esm/command-menu.d.ts",
+        "default": "./dist/esm/command-menu.js"
+      },
+      "require": {
+        "types": "./dist/cjs/command-menu.d.ts",
+        "default": "./dist/cjs/command-menu.js"
+      }
+    },
+    "./composer": {
+      "import": {
+        "types": "./dist/esm/composer.d.ts",
+        "default": "./dist/esm/composer.js"
+      },
+      "require": {
+        "types": "./dist/cjs/composer.d.ts",
+        "default": "./dist/cjs/composer.js"
+      }
+    },
+    "./conversation": {
+      "import": {
+        "types": "./dist/esm/conversation.d.ts",
+        "default": "./dist/esm/conversation.js"
+      },
+      "require": {
+        "types": "./dist/cjs/conversation.d.ts",
+        "default": "./dist/cjs/conversation.js"
+      }
+    },
+    "./copy": {
+      "import": {
+        "types": "./dist/esm/copy.d.ts",
+        "default": "./dist/esm/copy.js"
+      },
+      "require": {
+        "types": "./dist/cjs/copy.d.ts",
+        "default": "./dist/cjs/copy.js"
+      }
+    },
+    "./date-filter": {
+      "import": {
+        "types": "./dist/esm/date-filter.d.ts",
+        "default": "./dist/esm/date-filter.js"
+      },
+      "require": {
+        "types": "./dist/cjs/date-filter.d.ts",
+        "default": "./dist/cjs/date-filter.js"
+      }
+    },
+    "./date-picker": {
+      "import": {
+        "types": "./dist/esm/date-picker.d.ts",
+        "default": "./dist/esm/date-picker.js"
+      },
+      "require": {
+        "types": "./dist/cjs/date-picker.d.ts",
+        "default": "./dist/cjs/date-picker.js"
+      }
+    },
+    "./dialog": {
+      "import": {
+        "types": "./dist/esm/dialog.d.ts",
+        "default": "./dist/esm/dialog.js"
+      },
+      "require": {
+        "types": "./dist/cjs/dialog.d.ts",
+        "default": "./dist/cjs/dialog.js"
+      }
+    },
+    "./drag-files": {
+      "import": {
+        "types": "./dist/esm/drag-files.d.ts",
+        "default": "./dist/esm/drag-files.js"
+      },
+      "require": {
+        "types": "./dist/cjs/drag-files.d.ts",
+        "default": "./dist/cjs/drag-files.js"
+      }
+    },
+    "./drop-zone": {
+      "import": {
+        "types": "./dist/esm/drop-zone.d.ts",
+        "default": "./dist/esm/drop-zone.js"
+      },
+      "require": {
+        "types": "./dist/cjs/drop-zone.d.ts",
+        "default": "./dist/cjs/drop-zone.js"
+      }
+    },
+    "./dropdown-menu": {
+      "import": {
+        "types": "./dist/esm/dropdown-menu.d.ts",
+        "default": "./dist/esm/dropdown-menu.js"
+      },
+      "require": {
+        "types": "./dist/cjs/dropdown-menu.d.ts",
+        "default": "./dist/cjs/dropdown-menu.js"
+      }
+    },
+    "./file-input": {
+      "import": {
+        "types": "./dist/esm/file-input.d.ts",
+        "default": "./dist/esm/file-input.js"
+      },
+      "require": {
+        "types": "./dist/cjs/file-input.d.ts",
+        "default": "./dist/cjs/file-input.js"
+      }
+    },
+    "./file-list": {
+      "import": {
+        "types": "./dist/esm/file-list.d.ts",
+        "default": "./dist/esm/file-list.js"
+      },
+      "require": {
+        "types": "./dist/cjs/file-list.d.ts",
+        "default": "./dist/cjs/file-list.js"
+      }
+    },
+    "./filter-bar": {
+      "import": {
+        "types": "./dist/esm/filter-bar.d.ts",
+        "default": "./dist/esm/filter-bar.js"
+      },
+      "require": {
+        "types": "./dist/cjs/filter-bar.d.ts",
+        "default": "./dist/cjs/filter-bar.js"
+      }
+    },
+    "./filter-chip": {
+      "import": {
+        "types": "./dist/esm/filter-chip.d.ts",
+        "default": "./dist/esm/filter-chip.js"
+      },
+      "require": {
+        "types": "./dist/cjs/filter-chip.d.ts",
+        "default": "./dist/cjs/filter-chip.js"
+      }
+    },
+    "./filters": {
+      "import": {
+        "types": "./dist/esm/filters.d.ts",
+        "default": "./dist/esm/filters.js"
+      },
+      "require": {
+        "types": "./dist/cjs/filters.d.ts",
+        "default": "./dist/cjs/filters.js"
+      }
+    },
+    "./footer": {
+      "import": {
+        "types": "./dist/esm/footer.d.ts",
+        "default": "./dist/esm/footer.js"
+      },
+      "require": {
+        "types": "./dist/cjs/footer.d.ts",
+        "default": "./dist/cjs/footer.js"
+      }
+    },
+    "./header": {
+      "import": {
+        "types": "./dist/esm/header.d.ts",
+        "default": "./dist/esm/header.js"
+      },
+      "require": {
+        "types": "./dist/cjs/header.d.ts",
+        "default": "./dist/cjs/header.js"
+      }
+    },
+    "./highlight": {
+      "import": {
+        "types": "./dist/esm/highlight.d.ts",
+        "default": "./dist/esm/highlight.js"
+      },
+      "require": {
+        "types": "./dist/cjs/highlight.d.ts",
+        "default": "./dist/cjs/highlight.js"
+      }
+    },
+    "./language-picker": {
+      "import": {
+        "types": "./dist/esm/language-picker.d.ts",
+        "default": "./dist/esm/language-picker.js"
+      },
+      "require": {
+        "types": "./dist/cjs/language-picker.d.ts",
+        "default": "./dist/cjs/language-picker.js"
+      }
+    },
+    "./launcher": {
+      "import": {
+        "types": "./dist/esm/launcher.d.ts",
+        "default": "./dist/esm/launcher.js"
+      },
+      "require": {
+        "types": "./dist/cjs/launcher.d.ts",
+        "default": "./dist/cjs/launcher.js"
+      }
+    },
+    "./listbox": {
+      "import": {
+        "types": "./dist/esm/listbox.d.ts",
+        "default": "./dist/esm/listbox.js"
+      },
+      "require": {
+        "types": "./dist/cjs/listbox.d.ts",
+        "default": "./dist/cjs/listbox.js"
+      }
+    },
+    "./mentions": {
+      "import": {
+        "types": "./dist/esm/mentions.d.ts",
+        "default": "./dist/esm/mentions.js"
+      },
+      "require": {
+        "types": "./dist/cjs/mentions.d.ts",
+        "default": "./dist/cjs/mentions.js"
+      }
+    },
+    "./menu-button": {
+      "import": {
+        "types": "./dist/esm/menu-button.d.ts",
+        "default": "./dist/esm/menu-button.js"
+      },
+      "require": {
+        "types": "./dist/cjs/menu-button.d.ts",
+        "default": "./dist/cjs/menu-button.js"
+      }
+    },
+    "./navigation-menu": {
+      "import": {
+        "types": "./dist/esm/navigation-menu.d.ts",
+        "default": "./dist/esm/navigation-menu.js"
+      },
+      "require": {
+        "types": "./dist/cjs/navigation-menu.d.ts",
+        "default": "./dist/cjs/navigation-menu.js"
+      }
+    },
+    "./otp-input": {
+      "import": {
+        "types": "./dist/esm/otp-input.d.ts",
+        "default": "./dist/esm/otp-input.js"
+      },
+      "require": {
+        "types": "./dist/cjs/otp-input.d.ts",
+        "default": "./dist/cjs/otp-input.js"
+      }
+    },
+    "./password": {
+      "import": {
+        "types": "./dist/esm/password.d.ts",
+        "default": "./dist/esm/password.js"
+      },
+      "require": {
+        "types": "./dist/cjs/password.d.ts",
+        "default": "./dist/cjs/password.js"
+      }
+    },
+    "./popup": {
+      "import": {
+        "types": "./dist/esm/popup.d.ts",
+        "default": "./dist/esm/popup.js"
+      },
+      "require": {
+        "types": "./dist/cjs/popup.d.ts",
+        "default": "./dist/cjs/popup.js"
+      }
+    },
+    "./search": {
+      "import": {
+        "types": "./dist/esm/search.d.ts",
+        "default": "./dist/esm/search.js"
+      },
+      "require": {
+        "types": "./dist/cjs/search.d.ts",
+        "default": "./dist/cjs/search.js"
+      }
+    },
+    "./select": {
+      "import": {
+        "types": "./dist/esm/select.d.ts",
+        "default": "./dist/esm/select.js"
+      },
+      "require": {
+        "types": "./dist/cjs/select.d.ts",
+        "default": "./dist/cjs/select.js"
+      }
+    },
+    "./sidebar": {
+      "import": {
+        "types": "./dist/esm/sidebar.d.ts",
+        "default": "./dist/esm/sidebar.js"
+      },
+      "require": {
+        "types": "./dist/cjs/sidebar.d.ts",
+        "default": "./dist/cjs/sidebar.js"
+      }
+    },
+    "./table": {
+      "import": {
+        "types": "./dist/esm/table.d.ts",
+        "default": "./dist/esm/table.js"
+      },
+      "require": {
+        "types": "./dist/cjs/table.d.ts",
+        "default": "./dist/cjs/table.js"
+      }
+    },
+    "./table-of-contents": {
+      "import": {
+        "types": "./dist/esm/table-of-contents.d.ts",
+        "default": "./dist/esm/table-of-contents.js"
+      },
+      "require": {
+        "types": "./dist/cjs/table-of-contents.d.ts",
+        "default": "./dist/cjs/table-of-contents.js"
+      }
+    },
+    "./tabs": {
+      "import": {
+        "types": "./dist/esm/tabs.d.ts",
+        "default": "./dist/esm/tabs.js"
+      },
+      "require": {
+        "types": "./dist/cjs/tabs.d.ts",
+        "default": "./dist/cjs/tabs.js"
+      }
+    },
+    "./tag": {
+      "import": {
+        "types": "./dist/esm/tag.d.ts",
+        "default": "./dist/esm/tag.js"
+      },
+      "require": {
+        "types": "./dist/cjs/tag.d.ts",
+        "default": "./dist/cjs/tag.js"
+      }
+    },
+    "./tag-list": {
+      "import": {
+        "types": "./dist/esm/tag-list.d.ts",
+        "default": "./dist/esm/tag-list.js"
+      },
+      "require": {
+        "types": "./dist/cjs/tag-list.d.ts",
+        "default": "./dist/cjs/tag-list.js"
+      }
+    },
+    "./textarea": {
+      "import": {
+        "types": "./dist/esm/textarea.d.ts",
+        "default": "./dist/esm/textarea.js"
+      },
+      "require": {
+        "types": "./dist/cjs/textarea.d.ts",
+        "default": "./dist/cjs/textarea.js"
+      }
+    },
+    "./time-picker": {
+      "import": {
+        "types": "./dist/esm/time-picker.d.ts",
+        "default": "./dist/esm/time-picker.js"
+      },
+      "require": {
+        "types": "./dist/cjs/time-picker.d.ts",
+        "default": "./dist/cjs/time-picker.js"
+      }
+    },
+    "./toast": {
+      "import": {
+        "types": "./dist/esm/toast.d.ts",
+        "default": "./dist/esm/toast.js"
+      },
+      "require": {
+        "types": "./dist/cjs/toast.d.ts",
+        "default": "./dist/cjs/toast.js"
+      }
+    },
+    "./tooltip": {
+      "import": {
+        "types": "./dist/esm/tooltip.d.ts",
+        "default": "./dist/esm/tooltip.js"
+      },
+      "require": {
+        "types": "./dist/cjs/tooltip.d.ts",
+        "default": "./dist/cjs/tooltip.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/esm/auto.js",
+    "./dist/cjs/auto.js",
+    "./dist/harmo.min.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "cp ../../CHANGELOG.md CHANGELOG.md && mise run build:js"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

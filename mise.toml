@@ -46,6 +46,28 @@ run = [
 description = "Recompile Harmo SCSS on change"
 run = "sass --watch --no-source-map packages/css/src:packages/css/dist"
 
+[tasks."build:js"]
+description = "Compile the vanilla JS package into packages/js/dist, as ES modules, CommonJS, and a browser bundle"
+dir = "{{config_root}}/packages/js"
+run = [
+  "rm -rf dist",
+  "bunx tsc -p tsconfig.esm.json",
+  "bunx tsc -p tsconfig.cjs.json",
+  "echo '{ \"type\": \"commonjs\" }' > dist/cjs/package.json",
+  "bun build src/auto.ts --target=browser --format=iife --minify --outfile=dist/harmo.min.js",
+]
+
+[tasks."check:js"]
+description = "Type-check the vanilla JS package"
+dir = "{{config_root}}/packages/js"
+run = "bun check"
+
+[tasks."test:js"]
+description = "Test @harmo-ui/js build artifacts and browser behaviors"
+depends = ["build:css", "build:js"]
+dir = "{{config_root}}/packages/js"
+run = "bun test"
+
 [tasks."build:react"]
 description = "Compile the React package into packages/react/dist, as ES modules and CommonJS"
 # One file for each source file, so each keeps its own "use client". Start clean
@@ -72,7 +94,7 @@ run = ["rm -rf dist registry", "bun build-registry.ts", "bunx tsc -p tsconfig.bu
 
 [tasks."build:playground"]
 description = "Build the HTML playground into examples/html/dist"
-depends = ["build:css"]
+depends = ["build:css", "build:js"]
 run = "bun examples/html/build.ts"
 
 [tasks."watch:playground"]

@@ -17,6 +17,8 @@ the browser tests.
 mise install                # install Bun, Dart Sass, and Node
 bun install                 # link the workspace's packages
 mise run build:css          # compile the CSS
+mise run check:js           # type-check the vanilla JS package
+mise run test:js            # test @harmo-ui/js build artifacts and behaviors
 mise run check:react        # type-check the React package, playground, and tests
 mise run test:react         # compare the React examples with the HTML examples
 mise run test:browser       # test both playgrounds in Chromium, in Docker
@@ -36,6 +38,7 @@ Consumers of the compiled CSS need none of this.
 
 ```text
 packages/css/          @harmo-ui/css: SCSS in src/, compiled to dist/
+packages/js/           @harmo-ui/js: TypeScript in src/, compiled to dist/esm, dist/cjs, and dist/harmo.min.js
 packages/react/        @harmo-ui/react: TypeScript in src/, compiled to dist/esm and dist/cjs
 packages/cli/          harmo-ui: the CLI that copies components into a project, and the
                        script that builds what it copies
@@ -63,10 +66,13 @@ browser tests' own dependencies.
 mise run build:accents            # regenerate packages/css/src/accents.scss from packages/cli/src/palettes/palettes.ts
 mise run build:css                # clean build: packages/css/src -> packages/css/dist
 mise run watch:css                # rebuild on change while working on examples
+mise run build:js                 # clean build: packages/js/src -> packages/js/dist (ESM, CJS, and browser bundle)
+mise run check:js                 # type-check the vanilla JS package
+mise run test:js                  # test @harmo-ui/js artifacts and browser behaviors
 mise run build:react              # clean build: packages/react/src -> packages/react/dist, as ES modules and CommonJS
 mise run watch:react              # recompile the ES modules on change while working on the React playground
 mise run build:cli                # build the CSS, then what the CLI copies, and the CLI itself
-mise run build:playground         # build the CSS, then the HTML playground into examples/html/dist
+mise run build:playground         # build the CSS and JS, then the HTML playground into examples/html/dist
 mise run watch:playground         # rebuild the HTML playground on change (run watch:css alongside)
 mise run build:react-playground   # build the CSS and React, then the React playground into examples/react/dist
 mise run watch:react-playground   # rebuild the React playground on change (run watch:css and watch:react alongside)
@@ -140,12 +146,12 @@ stay in step:
 
 ## Releasing
 
-`@harmo-ui/css`, `@harmo-ui/react`, and `harmo-ui` are released together, at the same
+`@harmo-ui/css`, `@harmo-ui/js`, `@harmo-ui/react`, and `harmo-ui` are released together, at the same
 version, so the CLI copies the code of the packages with its version.
 
-1. Set the version in the three `package.json` files, then run `bun install`.
-   For a new minor version, also set the CDN link's, such as `@0.8`, in
-   `README.md` and `packages/css/README.md`. In `CHANGELOG.md`, move what's
+1. Set the version in the four `package.json` files, then run `bun install`.
+   For a new minor version, also set the CDN link's, such as `@0.10`, in
+   `README.md`, `packages/css/README.md`, and `packages/js/README.md`. In `CHANGELOG.md`, move what's
    under Unreleased to a new section for the version, with the date and a
    one-line summary under its heading, and update the links at the end.
    Packing copies the changelog into each package, for npm and for the
@@ -153,16 +159,18 @@ version, so the CLI copies the code of the packages with its version.
    `mise.toml` names Bun and Node at exact versions, so CI runs what was
    tested; to move to newer ones, change them there on purpose, before the
    checks in step 2.
-2. Run `mise run check:react`, `mise run test:react`, `mise run test:cli`, and
+2. Run `mise run check:js`, `mise run test:js`, `mise run check:react`,
+   `mise run test:react`, `mise run test:cli`, and
    `mise run test:browser`, every browser test, in Chromium. CI runs every
    browser test in all three browsers on the release's tag, and each night.
 3. Check what would be published: `bunx publint packages/css`,
-   `bunx publint packages/react`, `bunx publint packages/cli`, and
-   `bunx @arethetypeswrong/cli --pack packages/react`. `publint`'s suggestion
-   of `engines.node` for `@harmo-ui/react` is expected: the components run in the
+   `bunx publint packages/js`, `bunx publint packages/react`,
+   `bunx publint packages/cli`, `bunx @arethetypeswrong/cli --pack packages/js`,
+   and `bunx @arethetypeswrong/cli --pack packages/react`. `publint`'s suggestion
+   of `engines.node` for `@harmo-ui/js` and `@harmo-ui/react` is expected: the components run in the
    browser, so it's left out, as most UI libraries leave it out.
 4. Commit, push, and wait for CI to pass.
-5. From each of `packages/css`, `packages/react`, and `packages/cli`, run
+5. From each of `packages/css`, `packages/js`, `packages/react`, and `packages/cli`, run
    `npm publish`, which builds the package first.
 6. Tag the commit `v<version>`, and push the tag.
 7. Create the GitHub Release, once every package is on npm, with the version's
@@ -305,7 +313,7 @@ after the base declarations.
 
 ## Dependency policy
 
-- Target zero runtime dependencies for `@harmo-ui/css`.
+- Target zero runtime dependencies for `@harmo-ui/css` and `@harmo-ui/js`.
 - Keep the React adapter minimal. React and React DOM are
   application-supplied peer dependencies; simple primitives do not need
   third-party UI or styling helpers.

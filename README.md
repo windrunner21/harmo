@@ -5,8 +5,9 @@ Familiar to use, polished by default.
 
 Harmo is a CSS-first UI library for dashboards and applications. Every
 component is a native HTML element with one class, styled by plain CSS and
-themed with custom properties. Use it as HTML and CSS, through its React
-components, or by copying the source into your project and making it yours.
+themed with custom properties. Use it as HTML and CSS (with `@harmo-ui/js`
+for interactive behavior), through its React components, or by copying the
+source into your project and making it yours.
 Its name comes from the Greek idea of fitting things together: small, useful
 pieces that compose into more capable interfaces.
 
@@ -49,12 +50,14 @@ There are two ways to use Harmo in a project. Choose one.
 
 ```sh
 bun add @harmo-ui/css @harmo-ui/react
-# or: npm install @harmo-ui/css @harmo-ui/react
+# or, for HTML without React:
+bun add @harmo-ui/css @harmo-ui/js
 ```
 
 [`@harmo-ui/react`](https://www.npmjs.com/package/@harmo-ui/react) needs React 19.3
-or later. For HTML and CSS alone, install only
-[`@harmo-ui/css`](https://www.npmjs.com/package/@harmo-ui/css), or load it from a
+or later. For plain HTML, server-rendered apps, or any other framework, install
+[`@harmo-ui/css`](https://www.npmjs.com/package/@harmo-ui/css) and
+[`@harmo-ui/js`](https://www.npmjs.com/package/@harmo-ui/js), or load both from a
 CDN as below.
 
 **Copy it,** and make it yours:
@@ -104,12 +107,24 @@ Component files use the `--harmo-*` properties without defining them, so
 `base.css`, which isn't part of `index.css`, puts the page itself in
 Harmo's font, text color, and background, with no margin around it, so a
 Header's frosted bar and every component sit on Harmo's background in light
-and dark mode. Load it once, after the tokens; any rule of yours for `body`
-wins over it, unless it's in a cascade layer, which loses to Harmo's
-unlayered styles:
+and dark mode. Load it once, after the tokens; any rule of yours for `html`
+or `body` wins over it, unless it's in a cascade layer, which loses to
+Harmo's unlayered styles:
 
 ```css
 @import "@harmo-ui/css/base.css";
+```
+
+It also keeps room for the page's scrollbar when there's nothing to scroll,
+where scrollbars take room, as on Windows and Linux, so the page doesn't
+shift sideways between a long page and a short one, or as a Dialog or Drawer
+opens. In an app whose page never scrolls, only its panes, that room is an
+empty strip at its side; turn it off there:
+
+```css
+html {
+  scrollbar-gutter: auto;
+}
 ```
 
 With the CLI, which copies the styles rather than installing them, copy it
@@ -121,9 +136,23 @@ npx harmo-ui add base
 ```
 
 Components with behavior, such as Select, Tabs, and Tooltip, need a script
-that keeps their attributes current. Each page's "What a script does" lists
-it, and the playground's example scripts show how. The React components do it
-for you.
+that keeps their attributes current. [`@harmo-ui/js`](packages/js/README.md)
+ships all of them with zero dependencies and zero built-in text — load the
+auto-initializing bundle from a CDN, or import `initHarmo()` or individual
+component modules such as `@harmo-ui/js/tabs`:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@harmo-ui/js@0.9/dist/harmo.min.js" defer></script>
+```
+
+```ts
+import { initHarmo } from "@harmo-ui/js";
+
+const destroy = initHarmo();
+```
+
+Each component page's "What a script does" lists the contract it implements.
+The React components do it for you.
 
 ### React
 

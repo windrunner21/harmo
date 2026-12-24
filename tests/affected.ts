@@ -37,11 +37,13 @@ const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encodi
 // Files that change what every page shows or how every test runs.
 const everything = [
   /^packages\/css\/src\/(tokens|accents|index|_shortcuts)\.scss$/,
+  /^packages\/js\/src\/(index|auto|types)\.ts$/,
   /^packages\/react\/src\/(index\.ts|HarmoProvider\.tsx)$/,
   /^examples\/(playground|catalog)\.ts$/,
   /^examples\/(html|react)\/build\.ts$/,
   /^examples\/react\/src\/(client\.tsx|examples\.ts|AccentPicker\.tsx|Ready\.tsx|app-icons\.tsx)$/,
   /^examples\/html\/src\/(layout\.html|playground\.(css|js))$/,
+  /^examples\/html\/src\/scripts\/0[01]-harmo-.*\.js$/,
   /^tests\/(playgrounds|axe)\.ts$/,
   /^tests\/(playwright\.config\.ts|package\.json|tsconfig\.json)$/,
   /^(package\.json|bun\.lock|mise\.toml)$/,
@@ -53,7 +55,8 @@ const nothing = [
   /^docs\/(?!patterns\/)/,
   /^[^/]+\.(md|txt)$/,
   /^packages\/cli\//,
-  /^packages\/(css|react)\/(README\.md|package\.json|tsconfig\.json)$/,
+  /^packages\/(css|js|react)\/(README\.md|package\.json|tsconfig(\.[a-z]+)?\.json)$/,
+  /^packages\/js\/test\//,
   /^examples\/react\/test\//,
   /^tests\/affected\.ts$/,
   /^\.gitignore$/,
@@ -144,6 +147,17 @@ const reactImporters = (file: string, seen = new Set<string>()): string[] => {
   return [...seen];
 };
 
+const jsSource = "packages/js/src";
+const jsFiles = () => list(jsSource).filter((entry) => entry.endsWith(".ts"));
+const jsImporters = (file: string, seen = new Set<string>()): string[] => {
+  for (const other of jsFiles()) {
+    if (seen.has(other) || !importsOf(jsSource, other).includes(file)) continue;
+    seen.add(other);
+    jsImporters(other, seen);
+  }
+  return [...seen];
+};
+
 // The pattern folders that import from a folder, and those that import them.
 const patternSource = "examples/react/src/patterns";
 const patternImporters = (folder: string, seen = new Set<string>()): string[] => {
@@ -225,6 +239,14 @@ const pagesOf = (file: string): Set<string> | "all" => {
     }
     return componentPages(name!);
   }
+  if ((match = file.match(/^packages\/js\/src\/([a-z0-9-]+\.ts)$/))) {
+    const files = [match[1]!, ...jsImporters(match[1]!)];
+    const names = files
+      .map((each) => basename(each, ".ts"))
+      .filter((name) => !["index", "auto", "types"].includes(name));
+    if (names.length === 0) return "all";
+    return new Set(names.flatMap((name) => [...componentPages(name)]));
+  }
   if ((match = file.match(/^packages\/react\/src\/(.+)$/))) {
     const files = [match[1]!, ...reactImporters(match[1]!)];
     const names = new Set(files.map((each) => componentFiles.get(each)).filter((name) => name !== undefined));
@@ -244,7 +266,7 @@ const pagesOf = (file: string): Set<string> | "all" => {
   if ((match = file.match(/^docs\/patterns\/([a-z0-9-]+)\.md$/))) return new Set([match[1]!]);
   if (/^tests\/[a-z0-9-]+\.spec\.ts$/.test(file)) return none;
   // Anything else the playgrounds or the tests are built from, to be safe.
-  if (/^(examples|packages\/(css|react)|tests)\//.test(file)) return "all";
+  if (/^(examples|packages\/(css|js|react)|tests)\//.test(file)) return "all";
   return none;
 };
 
