@@ -45,8 +45,8 @@ export function initSearch(root: ParentNode = document): Cleanup {
     observer.observe(input, { attributeFilter: ["readonly", "disabled"] });
     disposer.observe(observer);
 
-    disposer.listen(input, "keydown", (event) => {
-      if (event.isComposing || event.keyCode === 229) return;
+    disposer.listen(search, "keydown", (event) => {
+      if (event.target !== input || event.isComposing || event.keyCode === 229) return;
       if (event.defaultPrevented || event.key !== "Escape" || input.value === "" || input.readOnly) return;
       event.preventDefault();
       empty(input);

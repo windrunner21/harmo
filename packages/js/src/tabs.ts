@@ -46,6 +46,7 @@ export function initTabs(root: ParentNode = document): Cleanup {
     disposer.add(() => boundTabs.delete(tabs));
 
     const isTablist = list.getAttribute("role") === "tablist";
+    const clientLinks = tabs.hasAttribute("data-client");
     const items = (): HTMLElement[] =>
       [...list.querySelectorAll<HTMLElement>(isTablist ? ':scope > [role="tab"]' : ":scope > li > a")];
     const current = (): HTMLElement | null =>
@@ -185,14 +186,18 @@ export function initTabs(root: ParentNode = document): Cleanup {
       const target = event.target instanceof Element ? event.target : null;
       const item = target?.closest<HTMLElement>('a, [role="tab"]');
       if (!item || event.defaultPrevented) return;
-      if (isTablist || item.getAttribute("href")?.startsWith("#")) {
+      const handleLink =
+        !isTablist &&
+        (clientLinks || item.getAttribute("href")?.startsWith("#")) &&
+        !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0);
+      if (isTablist || handleLink) {
         event.preventDefault();
       }
       if (item.getAttribute("aria-disabled") === "true") {
         event.preventDefault();
         return;
       }
-      if (isTablist || item.getAttribute("href")?.startsWith("#")) {
+      if (isTablist || handleLink) {
         choose(item);
       }
     });

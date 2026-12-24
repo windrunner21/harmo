@@ -130,6 +130,14 @@ export function initToaster(
   let summoned = false;
 
   const isTop = (): boolean => element.dataset.position?.startsWith("top") ?? false;
+  let wasTop = isTop();
+  const syncOrder = (): void => {
+    const nowTop = isTop();
+    if (nowTop !== wasTop) {
+      wasTop = nowTop;
+      for (const item of [...list.children].reverse().slice(1)) list.append(item);
+    }
+  };
   const paused = (): boolean => element.hasAttribute("data-expanded") || doc.hidden;
   const find = (id: string): ToastEntry | undefined => [...toasts.values()].find((entry) => entry.id === id);
 
@@ -340,6 +348,7 @@ export function initToaster(
   };
 
   const showToast = (options: ToastOptions): string => {
+    syncOrder();
     const id = options.id ?? `htoast-${++count}`;
     let entry = find(id);
     const content = buildBody(options, id);
@@ -455,13 +464,8 @@ export function initToaster(
     if (detail?.title) showToast(detail);
   });
 
-  let wasTop = isTop();
   const posObserver = new MutationObserver(() => {
-    const nowTop = isTop();
-    if (nowTop !== wasTop) {
-      wasTop = nowTop;
-      for (const item of [...list.children].reverse().slice(1)) list.append(item);
-    }
+    syncOrder();
     for (const entry of toasts.values()) measure(entry);
     layout();
   });

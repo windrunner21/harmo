@@ -22,11 +22,20 @@
     );
   }
 
-  for (const el of document.querySelectorAll(".htabs[data-example-no-script]")) {
-    el.setAttribute("data-no-script", "");
+  for (const el of document.querySelectorAll(".htabs")) {
+    if (el.hasAttribute("data-example-no-script")) el.setAttribute("data-no-script", "");
+    else el.setAttribute("data-client", "");
   }
-  for (const el of document.querySelectorAll(".htable-of-contents[data-example-offset]")) {
-    copyAttr(el, "data-example-offset", "data-offset");
+  for (const bar of document.querySelectorAll(".hfilter-bar")) {
+    bar.setAttribute("data-client", "");
+  }
+  for (const el of document.querySelectorAll(".htable-of-contents")) {
+    const syncOffset = () => {
+      if (el.hasAttribute("data-example-offset")) el.setAttribute("data-offset", el.getAttribute("data-example-offset") ?? "");
+      else el.removeAttribute("data-offset");
+    };
+    syncOffset();
+    new MutationObserver(syncOffset).observe(el, { attributes: true, attributeFilter: ["data-example-offset"] });
   }
   for (const el of document.querySelectorAll(".htag-remove[data-example-remove]")) {
     el.setAttribute("data-remove", "");
@@ -66,8 +75,13 @@
   for (const el of document.querySelectorAll(".hoption[data-example-keywords]")) {
     copyAttr(el, "data-example-keywords", "data-keywords");
   }
-  for (const el of document.querySelectorAll(".hlistbox-search-input[data-example-empty]")) {
-    copyAttr(el, "data-example-empty", "data-empty-label");
+  for (const el of document.querySelectorAll(".hlistbox-search-input")) {
+    const syncEmpty = () => {
+      if (el.hasAttribute("data-example-empty")) el.setAttribute("data-empty-label", el.getAttribute("data-example-empty") ?? "");
+      else el.removeAttribute("data-empty-label");
+    };
+    syncEmpty();
+    new MutationObserver(syncEmpty).observe(el, { attributes: true, attributeFilter: ["data-example-empty"] });
   }
   for (const el of document.querySelectorAll('.hcombobox > input[role="combobox"]')) {
     copyAttr(el, "data-example-empty", "data-empty-label");
@@ -80,8 +94,21 @@
   for (const popup of document.querySelectorAll(".hmentions > .hpopup")) {
     copyAttr(popup, "data-example-trigger", "data-trigger");
     if (popup.hasAttribute("data-example-at-start")) popup.setAttribute("data-at-start", "");
-    for (const opt of popup.querySelectorAll(".hoption[data-example-value]")) {
-      copyAttr(opt, "data-example-value", "data-value");
+    const syncValues = () => {
+      for (const opt of popup.querySelectorAll(".hoption[data-example-value]")) {
+        const val = opt.getAttribute("data-example-value") ?? "";
+        if (opt.getAttribute("data-value") !== val) opt.setAttribute("data-value", val);
+      }
+    };
+    syncValues();
+    const listbox = popup.querySelector(".hlistbox");
+    if (listbox) {
+      new MutationObserver(syncValues).observe(listbox, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["data-example-value"],
+      });
     }
   }
   for (const cal of document.querySelectorAll(".hcalendar")) {
@@ -144,6 +171,7 @@
   }
   for (const host of document.querySelectorAll("[data-example-files]")) {
     host.setAttribute("data-files", "");
+    if (host.matches(".hfile-list")) host.setAttribute("data-no-script", "");
     for (const list of host.querySelectorAll(".hfile-list")) {
       list.setAttribute("data-no-script", "");
     }
