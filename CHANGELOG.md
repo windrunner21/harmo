@@ -27,6 +27,31 @@ dimming) alongside five CSS polish fixes for `Button`, `Header`, `Kbd`,
   replaying on initial loaded mounts; and `SkeletonRegion` (`refreshing` /
   `aria-busy="true"`) to gently dim stale data while filters revalidate.
 
+  ```html preview
+  <div class="hcard" style="inline-size: 20rem; display: flex; flex-direction: column; gap: var(--harmo-space-sm)" aria-busy="true">
+    <div style="display: flex; align-items: center; gap: var(--harmo-space-xs)">
+      <span class="hskeleton" data-shape="circle" style="--hskeleton-width: 32px; --hskeleton-height: 32px" aria-hidden="true"></span>
+      <span class="hskeleton" data-shape="text" data-lines style="flex: 1" aria-hidden="true">
+        <span class="hskeleton-line"></span>
+        <span class="hskeleton-line"></span>
+      </span>
+    </div>
+    <span class="hskeleton" style="--hskeleton-width: 100%; --hskeleton-height: 96px" aria-hidden="true"></span>
+  </div>
+  ```
+
+  ```tsx preview="skeleton/Wrapping content"
+  <Skeleton loading={isLoading}>
+    <Card>
+      <Stat label="Open tickets" value={data?.total ?? 0} />
+    </Card>
+  </Skeleton>
+
+  <SkeletonRegion refreshing={isFetching}>
+    <StatGroup>…</StatGroup>
+  </SkeletonRegion>
+  ```
+
 ### Fixed
 
 - **Button**: an icon-only button holding an `ExpandChevron` no longer gets
@@ -39,6 +64,16 @@ dimming) alongside five CSS polish fixes for `Button`, `Header`, `Kbd`,
 - **Kbd**: gave `.hkbd` a square minimum inline size (`calc(1em + 6px)`) with
   centered text so single-character keys such as `/` and `↑` stay proportional
   across fonts while longer labels still grow to fit.
+
+  ```html preview
+  <div>
+    <kbd class="hkbd">/</kbd>
+    <kbd class="hkbd">↑</kbd>
+    <kbd class="hkbd">↓</kbd>
+    <kbd class="hkbd">Enter</kbd>
+    <kbd class="hkbd">⌘K</kbd>
+  </div>
+  ```
 - **Sidebar**: expanded `SidebarSub` groups now visibly slide and fade their
   sub-items out from under the summary on open and back up on close, including
   the last group, and sidebar items and `AccountMenu` now set `user-select: none`
