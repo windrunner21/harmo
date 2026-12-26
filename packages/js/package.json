@@ -1,6 +1,6 @@
 {
   "name": "@harmo-ui/js",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Zero-dependency vanilla JavaScript behaviors for Harmo: the same interactions and accessibility as @harmo-ui/react, for plain HTML, server-rendered apps, and any framework.",
   "license": "MIT",
   "author": "Imran Hajiyev",

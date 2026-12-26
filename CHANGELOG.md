@@ -8,6 +8,45 @@ minor version may change an API, and says how to upgrade when it does.
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-27
+
+A new `Skeleton` loading primitive (with smooth loaded reveal and revalidation
+dimming) alongside five CSS polish fixes for `Button`, `Header`, `Kbd`,
+`Sidebar`, and `AccountMenu`.
+
+### Added
+
+- **Skeleton**: CSS-first loading placeholders (`.hskeleton`, `.hskeleton-wrap`,
+  `.hskeleton-region`, and `<Skeleton>` / `<SkeletonRegion>` in
+  `@harmo-ui/react`), completing Harmo's loading/empty-state trio alongside
+  `Spinner` and `EmptyState`. Supports `rect`, single/multi-line `text`
+  (line-height-aware with a 70% last line), and `circle` shapes; a
+  GPU-composited `::after` shimmer that stops under `prefers-reduced-motion`
+  and `data-static`; inline wrapper mode (`loading`) that preserves intrinsic
+  dimensions with zero layout shift and fades real content in on arrival without
+  replaying on initial loaded mounts; and `SkeletonRegion` (`refreshing` /
+  `aria-busy="true"`) to gently dim stale data while filters revalidate.
+
+### Fixed
+
+- **Button**: an icon-only button holding an `ExpandChevron` no longer gets
+  trailing margin that shifted the chevron off-center, and the rule for a
+  trailing `ExpandChevron` beside a label now uses `:where()` so it keeps low
+  specificity.
+- **Header**: moved the frosted background and `backdrop-filter` onto
+  `.hheader::before`, so `backdrop-filter` no longer traps `position: fixed`
+  descendants such as a `Tooltip` inside the header's height.
+- **Kbd**: gave `.hkbd` a square minimum inline size (`calc(1em + 6px)`) with
+  centered text so single-character keys such as `/` and `↑` stay proportional
+  across fonts while longer labels still grow to fit.
+- **Sidebar**: expanded `SidebarSub` groups now visibly slide and fade their
+  sub-items out from under the summary on open and back up on close, including
+  the last group, and sidebar items and `AccountMenu` now set `user-select: none`
+  so rapid clicks don't highlight text.
+- **Account Menu**: `.haccount-menu` now sets `font-size: var(--harmo-font-size-sm)`
+  directly so its `ExpandChevron` stays 14×10.5px (matching `SidebarSub`) under
+  CSS resets that set `button { font-size: inherit }`.
+
 ## [0.9.3] - 2026-12-24
 
 Harmo's behavior scripts as a standalone zero-dependency package,
@@ -3271,7 +3310,8 @@ CSS and React, and `npx harmo-ui add`.
 - `harmo-ui`: `npx harmo-ui add <component>`, which copies components, with
   their styles and what they need, into a project.
 
-[Unreleased]: https://github.com/windrunner21/harmo/compare/v0.9.3...HEAD
+[Unreleased]: https://github.com/windrunner21/harmo/compare/v0.9.4...HEAD
+[0.9.4]: https://github.com/windrunner21/harmo/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/windrunner21/harmo/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/windrunner21/harmo/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/windrunner21/harmo/compare/v0.9.0...v0.9.1
