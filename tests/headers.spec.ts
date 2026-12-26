@@ -13,10 +13,11 @@ onEachPlayground("headers", () => {
     const container = await example(page, "headers-site-header");
     const header = container.locator(".hheader");
     const frame = container.locator('[style*="overflow-y"]').first();
-    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const background = () => header.evaluate((node) => getComputedStyle(node, "::before").backgroundColor);
+    await expect.poll(background).toBe("rgba(0, 0, 0, 0)");
     await frame.evaluate((element) => element.scrollTo(0, 400));
     await expect(header).toHaveAttribute("data-scrolled", "");
-    await expect(header).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect.poll(background).not.toBe("rgba(0, 0, 0, 0)");
     await expect(header).toHaveAttribute("data-hidden", "");
   });
 
@@ -26,7 +27,7 @@ onEachPlayground("headers", () => {
     await expect(header.getByRole("navigation", { name: "Main" })).toBeVisible();
     await expect(header.getByRole("link", { name: "Order now" })).toBeVisible();
     await expect(header.getByRole("button", { name: "Menu" })).toBeHidden();
-    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    expect(await header.evaluate((node) => getComputedStyle(node, "::before").backgroundColor)).toBe("rgba(0, 0, 0, 0)");
     await header.getByRole("button", { name: "Recipes" }).hover();
     await expect(header.getByRole("link", { name: /This week's menu/ })).toBeVisible();
     await expect(header.getByRole("link", { name: /This week's menu|For a crowd|From our kitchen|By cuisine/ }).locator(".hnavigation-menu-icon")).toHaveCount(4);

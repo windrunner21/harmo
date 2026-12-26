@@ -229,6 +229,7 @@
 
   cursor: pointer;
   list-style: none;
+  user-select: none;
 
   transition: background-color $duration-fast ease;
 
@@ -328,7 +329,13 @@
   }
 }
 
-// A link that opens the links under it.
+// A link that opens the links under it. Expanded, its list sits anchored to
+// the bottom of the growing ::details-content row so the sub-items visibly
+// slide out from under the summary on open and back up on close, even on the
+// last group, fading with the row. The 2px top padding inside the list spaces
+// the first link from the summary and keeps its focus ring inside the clip;
+// 2px at the bottom of ::details-content keeps the last link's focus ring
+// clear without adding space below the group.
 .hsidebar-sub {
   @include details.grows;
 
@@ -338,6 +345,33 @@
 
   &[hidden] {
     display: none;
+  }
+
+  &::details-content {
+    margin-block: 0 -2px;
+    padding-block: 0 2px;
+
+    opacity: 0;
+
+    transition:
+      grid-template-rows $duration-fast $ease-out-cubic,
+      opacity $duration-fast $ease-out-cubic,
+      content-visibility $duration-fast allow-discrete;
+  }
+
+  &[open]::details-content {
+    opacity: 1;
+
+    transition:
+      grid-template-rows $duration-normal $ease-out-cubic,
+      opacity $duration-normal $ease-out-cubic;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::details-content,
+    &[open]::details-content {
+      transition: none;
+    }
   }
 }
 
@@ -349,7 +383,7 @@
   @include details.grows-content;
 
   margin: 0;
-  padding: 0;
+  padding: 2px 0 0;
 
   list-style: none;
 
@@ -364,6 +398,13 @@
       display: none;
     }
   }
+}
+
+// Expanded, anchor the sub-list to the bottom of the growing ::details-content
+// track so its items visibly slide out from under the summary on open and back
+// up on close, without affecting the collapsed flyout's anchor alignment.
+:where(.hsidebar:not([data-collapsed])) .hsidebar-sub-list {
+  align-self: end;
 }
 
 // Collapsed, the group's name heads the links beside the icon; expanded, its
@@ -434,6 +475,8 @@
     margin: 0;
     padding: 0;
     overflow: visible;
+
+    opacity: 1;
 
     pointer-events: auto;
 

@@ -1,8 +1,15 @@
 @use "shortcuts" as *;
 
 // A key, such as Enter, or a shortcut, such as ⌘K. Inline, so it flows with
-// the text around it; its line height of 1 keeps that text's lines as they are.
+// the text around it; its line height of 1 keeps that text's lines as they
+// are, and its min-inline-size keeps single-character keys square across fonts.
 .hkbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  min-inline-size: calc(1em + 6px);
   padding: 2px 4px;
 
   font-family: $font-family;
@@ -15,6 +22,10 @@
   background-color: $color-background;
   border: 1px solid $color-border;
   border-radius: $border-radius-sm;
+
+  &[hidden] {
+    display: none;
+  }
 }
 
 // On a filled button, the key is an outline in the label's color: its text

@@ -26,4 +26,29 @@ onEachPlayground("kbd", () => {
     const secondary = container.getByRole("button", { name: "Export" }).locator(".hkbd");
     await expect(secondary).toHaveCSS("background-color", await background(page, "--harmo-color-background"));
   });
+
+  test("single-character keys stay square and centered while longer labels grow to fit", { tag: "@css" }, async ({ page }) => {
+    const container = await example(page, "kbd-shortcuts");
+    const sizes = await container.locator(".play-demo").evaluate((demo) => {
+      const slash = document.createElement("kbd");
+      slash.className = "hkbd";
+      slash.textContent = "/";
+      demo.append(slash);
+      const slashBox = slash.getBoundingClientRect();
+      const style = getComputedStyle(slash);
+      const result = {
+        slashWidth: slashBox.width,
+        slashHeight: slashBox.height,
+        justifyContent: style.justifyContent,
+      };
+      slash.remove();
+      return result;
+    });
+    expect(sizes.slashWidth).toBeCloseTo(sizes.slashHeight, 0);
+    expect(sizes.justifyContent).toBe("center");
+
+    const enter = (await example(page, "kbd-in-text")).locator(".hkbd").first();
+    const enterBox = await enter.boundingBox();
+    expect(enterBox!.width).toBeGreaterThan(enterBox!.height);
+  });
 });

@@ -22,16 +22,30 @@
   font-family: $font-family;
 
   color: $color-text;
-  // Frosted: what scrolls under it shows through, blurred.
-  background-color: color-mix(in srgb, #{$color-background} 80%, transparent);
   border-block-end: 1px solid transparent;
-  backdrop-filter: blur(12px) saturate(1.8);
+  isolation: isolate;
 
-  // A clear one turns frosted, its blur with its color, over 200ms.
-  transition:
-    background-color $duration-normal ease,
-    border-color $duration-normal ease,
-    backdrop-filter $duration-normal ease;
+  transition: border-color $duration-normal ease;
+
+  // Frosted surface on a pseudo-element rather than .hheader itself:
+  // backdrop-filter creates a containing block for position: fixed
+  // descendants, which would trap a Tooltip inside the header's height.
+  &::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-color: color-mix(in srgb, #{$color-background} 80%, transparent);
+    backdrop-filter: blur(12px) saturate(1.8);
+
+    pointer-events: none;
+
+    transition:
+      background-color $duration-normal ease,
+      backdrop-filter $duration-normal ease;
+  }
 
   &[hidden] {
     display: none;
@@ -60,21 +74,17 @@
 
   &[data-scroll="hide"][data-settling] {
     transition:
-      background-color $duration-normal ease,
       border-color $duration-normal ease,
-      backdrop-filter $duration-normal ease,
       translate $duration-normal $ease-out-cubic;
   }
 
   &[data-scroll="hide"][data-settling="hide"] {
     transition:
-      background-color $duration-normal ease,
       border-color $duration-normal ease,
-      backdrop-filter $duration-normal ease,
       translate $duration-fast $ease-out-cubic;
   }
 
-  &[data-transparent]:not([data-scrolled]) {
+  &[data-transparent]:not([data-scrolled])::before {
     background-color: transparent;
     backdrop-filter: none;
   }
@@ -84,9 +94,7 @@
   @media (prefers-reduced-motion: reduce) {
     &[data-scroll="hide"] {
       transition:
-        background-color $duration-normal ease,
         border-color $duration-normal ease,
-        backdrop-filter $duration-normal ease,
         opacity $duration-normal ease;
     }
 
@@ -100,15 +108,18 @@
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    &,
-    &[data-transparent]:not([data-scrolled]) {
+    &::before,
+    &[data-transparent]:not([data-scrolled])::before {
       background-color: $color-background;
       backdrop-filter: none;
     }
   }
 
   @media (forced-colors: active) {
-    background-color: Canvas;
+    &::before {
+      background-color: Canvas;
+      backdrop-filter: none;
+    }
 
     &[data-scrolled],
     &[data-bordered] {

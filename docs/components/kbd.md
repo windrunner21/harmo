@@ -35,7 +35,9 @@ None. One `.hkbd` holds one key, or one shortcut pressed together, such as
 
 - A small rectangle: 4px radius, 1px `--harmo-color-border` border, 2px 4px
   padding, 13px medium-weight `--harmo-color-text-secondary` text on
-  `--harmo-color-background`, kept on one line.
+  `--harmo-color-background`, kept on one line. A square minimum width
+  (`calc(1em + 6px)`) with centered text keeps single-character keys such as
+  `/` or `↑` proportional across fonts while longer labels grow to fit.
 - Inline, with a line height of 1, so it flows with the text around it without
   changing the height of its lines.
 - On a filled [Button](button.md), inside its label: an outline in the label's

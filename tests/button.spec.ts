@@ -663,4 +663,51 @@ onEachPlayground("button", () => {
     expect(icon!.x - box!.x).toBeCloseTo(1 + 3, 0);
     expect(box!.x + box!.width - (label!.x + label!.width)).toBeCloseTo(1, 0);
   });
+
+  test("an icon-only button with an Expand Chevron centers it, and a labelled one keeps low-specificity trailing spacing", { tag: "@css" }, async ({ page }) => {
+    const container = await example(page, "button-icon-only");
+    const result = await container.locator(".play-demo").evaluate((demo) => {
+      const chevron =
+        '<svg class="hexpand-chevron" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><g class="hexpand-chevron-head"><line class="hexpand-chevron-left" x1="0" y1="6" x2="8" y2="6" /><line class="hexpand-chevron-right" x1="16" y1="6" x2="8" y2="6" /></g></svg>';
+      const iconOnly = document.createElement("button");
+      iconOnly.className = "hbutton";
+      iconOnly.type = "button";
+      iconOnly.dataset.variant = "tertiary";
+      iconOnly.dataset.size = "small";
+      iconOnly.setAttribute("aria-label", "Expand");
+      iconOnly.innerHTML = chevron;
+
+      const labelled = document.createElement("button");
+      labelled.className = "hbutton";
+      labelled.type = "button";
+      labelled.dataset.variant = "secondary";
+      labelled.innerHTML = `<span class="hbutton-label">Actions</span>${chevron}`;
+
+      demo.append(iconOnly, labelled);
+      const onlyBox = iconOnly.getBoundingClientRect();
+      const onlySvg = iconOnly.querySelector(".hexpand-chevron")!.getBoundingClientRect();
+      const onlyMargin = getComputedStyle(iconOnly.querySelector(".hexpand-chevron")!).marginInlineEnd;
+      const labelledMargin = getComputedStyle(labelled.querySelector(".hexpand-chevron")!).marginInlineEnd;
+
+      const style = document.createElement("style");
+      style.textContent = ".hbutton > .hexpand-chevron { margin-inline-end: 0px; }";
+      document.head.append(style);
+      const overriddenMargin = getComputedStyle(labelled.querySelector(".hexpand-chevron")!).marginInlineEnd;
+
+      style.remove();
+      iconOnly.remove();
+      labelled.remove();
+      return {
+        leftGap: onlySvg.left - onlyBox.left,
+        rightGap: onlyBox.right - onlySvg.right,
+        onlyMargin,
+        labelledMargin,
+        overriddenMargin,
+      };
+    });
+    expect(result.onlyMargin).toBe("0px");
+    expect(Math.abs(result.leftGap - result.rightGap)).toBeLessThan(0.5);
+    expect(result.labelledMargin).toBe("6px");
+    expect(result.overriddenMargin).toBe("0px");
+  });
 });

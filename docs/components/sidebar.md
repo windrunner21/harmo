@@ -111,11 +111,11 @@ group of links, put `hidden` on its `<li>`, so the list leaves no gap.
   (`--harmo-space-2xs`) above its links,
   with `--harmo-space-md` (26px) between groups.
 - A group of links: a link's row, with an Expand Chevron at its end that
-  folds up while it's open; its links open under it, lined up with the
-  labels above, growing in 200ms and shrinking in 150ms, as an
-  [Accordion](accordion.md) item does. Each group opens and closes on its
-  own, or, sharing a `name`, one at a time. Closed, or collapsed, a group
-  holding the page you're on shows it on its own row.
+  folds up while it's open; its links slide out from under it in 200ms and
+  back in 150ms, lined up with the labels above, fading with the row. Each
+  group opens and closes on its own, or, sharing a `name`, one at a time.
+  Closed, or collapsed, a group holding the page you're on shows it on its own
+  row.
 - The toggle: a short line halfway down, 8px past the edge. On hover or
   keyboard focus, in 150ms, the edge moves 8px toward where the sidebar
   would go, and the line bends into a chevron pointing that way: expanded,

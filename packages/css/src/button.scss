@@ -140,11 +140,11 @@ $actionable: ':where(button:enabled:not([aria-disabled="true"]), a[href]:not([ar
     padding-inline-start: calc(15px - #{$icon-gap});
   }
 
-  // An Expand Chevron's drawing fills its box, so a trailing one keeps the
-  // label's spacing from the border, as in a menu button.
+  // An Expand Chevron's drawing fills its box, so a trailing one beside a
+  // label keeps the label's spacing from the border, as in a menu button.
   // Last but for a hold button's fill, which is last itself.
-  & > .hexpand-chevron:is(:last-child, :has(+ .hbutton-hold:last-child)),
-  & > .hbutton-hold > .hexpand-chevron:last-child {
+  &:where(:has(> .hbutton-label)) > .hexpand-chevron:where(:last-child, :has(+ .hbutton-hold:last-child)),
+  &:where(:has(> .hbutton-label)) > .hbutton-hold > .hexpand-chevron:last-child {
     margin-inline-end: $icon-gap;
   }
 

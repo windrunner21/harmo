@@ -91,10 +91,35 @@ onEachPlayground("header", () => {
   test("clear over a hero until the page scrolls, then frosted", { tag: "@css" }, async ({ page }) => {
     const container = await example(page, "header-clear-over-a-hero");
     const header = container.locator(".hheader");
-    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const surface = () =>
+      header.evaluate((node) => {
+        const style = getComputedStyle(node, "::before");
+        return { backgroundColor: style.backgroundColor, backdropFilter: style.backdropFilter };
+      });
+    await expect.poll(surface).toEqual({ backgroundColor: "rgba(0, 0, 0, 0)", backdropFilter: "none" });
     await scrollTo(pageOf(container), 120);
     await expect(header).toHaveAttribute("data-scrolled", "");
-    await expect(header).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect.poll(async () => (await surface()).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    await expect.poll(async () => (await surface()).backdropFilter).not.toBe("none");
+  });
+
+  test("a tooltip inside the header opens 8px below its trigger rather than clamped inside the bar", { tag: "@css" }, async ({ page }) => {
+    const container = await example(page, "header-default");
+    const actions = container.locator(".hheader-actions");
+    await actions.evaluate((node) => {
+      const wrap = document.createElement("span");
+      wrap.className = "htooltip-trigger";
+      wrap.setAttribute("data-open", "");
+      wrap.innerHTML =
+        '<button class="hbutton" data-variant="tertiary" data-shape="circle" type="button" aria-labelledby="header-tip-test">?</button>' +
+        '<span class="htooltip" role="tooltip" id="header-tip-test">Help and support</span>';
+      node.prepend(wrap);
+    });
+    const trigger = actions.locator("#header-tip-test").locator("xpath=..").locator("button");
+    const tooltip = actions.locator("#header-tip-test");
+    await expect(tooltip).toBeVisible();
+    const [buttonBox, tipBox] = await Promise.all([trigger.boundingBox(), tooltip.boundingBox()]);
+    expect(tipBox!.y - (buttonBox!.y + buttonBox!.height)).toBeCloseTo(8, 0);
   });
 
   test("a name over a tagline: the tagline under it, smaller and lighter, and the link named with a space between them", { tag: "@css" }, async ({ page }) => {

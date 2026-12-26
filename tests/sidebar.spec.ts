@@ -577,4 +577,49 @@ onEachPlayground("sidebar", () => {
     expect(prevented).toBe(false);
     expect(await isOpen(campaigns)).toBe(true);
   });
+
+  test("opening and closing the last group slides its sub-items out from under the summary, and rapid clicks don't select text", { tag: "@css" }, async ({ page }) => {
+    const { nav, group } = await parts(page, "sidebar-default");
+    const more = group("More");
+    const summary = more.locator("summary");
+    const list = more.locator(".hsidebar-sub-list");
+    const first = nav.getByRole("link", { name: "Quick replies", includeHidden: true });
+
+    await expect(summary).toHaveCSS("user-select", "none");
+    await expect(first).toHaveCSS("user-select", "none");
+
+    // Slow down ::details-content so we can sample the sub-item's vertical
+    // travel mid-open and mid-close, even on the last group with nothing below it.
+    const slow = await page.addStyleTag({
+      content: ".hsidebar-sub::details-content, .hsidebar-sub[open]::details-content { transition-duration: 2s !important; transition-timing-function: linear !important; }",
+    });
+
+    await summary.click();
+    const opening = await first.evaluate(async (node) => {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      const early = node.getBoundingClientRect().y;
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      const later = node.getBoundingClientRect().y;
+      return { early, later };
+    });
+    expect(opening.later).toBeGreaterThan(opening.early + 5);
+
+    await slow.evaluate((node) => (node as HTMLElement).remove());
+    await expect.poll(async () => {
+      const [summaryBox, listBox] = await boxes(summary, list);
+      return Math.round(listBox.y - (summaryBox.y + summaryBox.height));
+    }).toBe(0);
+
+    const slowClose = await page.addStyleTag({
+      content: ".hsidebar-sub::details-content, .hsidebar-sub[open]::details-content { transition-duration: 2s !important; transition-timing-function: linear !important; }",
+    });
+    const openY = (await boxes(first))[0].y;
+    await summary.click();
+    const closingY = await first.evaluate(async (node) => {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      return node.getBoundingClientRect().y;
+    });
+    expect(closingY).toBeLessThan(openY - 5);
+    await slowClose.evaluate((node) => (node as HTMLElement).remove());
+  });
 });

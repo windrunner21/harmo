@@ -97,7 +97,7 @@ of its content in `.hbutton-hold`:
 | `.hbutton-label` | Spaces the text 6px from the border and from icons; long labels wrap |
 | No `.hbutton-label` | Icon only: a square as wide as it is tall |
 | A direct `.hicon` | Drawn at 20px, whatever size the SVG declares, so icons from different sets match; beside a label, ChevronToArrow and the Expand Chevron keep their own |
-| A trailing `.hexpand-chevron` | Kept 6px (`--harmo-icon-gap`) from the border, like the label's text |
+| A trailing `.hexpand-chevron` | Kept 6px (`--harmo-icon-gap`) from the border beside a label, like the label's text; centered when icon only |
 | `disabled` | Dimmed, not-allowed cursor (`<button>` only) |
 | `aria-disabled="true"` | Looks disabled but stays focusable; a script must ignore activation |
 | `aria-busy="true"` | Loading, with `aria-disabled="true"` and a `.hspinner` |

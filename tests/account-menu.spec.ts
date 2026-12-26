@@ -116,4 +116,15 @@ onEachPlayground("account-menu", () => {
       expect(await text.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
     }
   });
+
+  test("its button sets an explicit 14px font-size and user-select: none so its Expand Chevron stays 14×10.5px under CSS resets", { tag: "@css" }, async ({ page }) => {
+    await page.addStyleTag({ content: "button { font-size: inherit; }" });
+    const container = await example(page, "account-menu-default");
+    const button = container.locator(".haccount-menu");
+    await expect(button).toHaveCSS("font-size", "14px");
+    await expect(button).toHaveCSS("user-select", "none");
+    const [chevron] = await boxes(button.locator(".hexpand-chevron"));
+    expect(chevron.width).toBeCloseTo(14, 0);
+    expect(chevron.height).toBeCloseTo(10.5, 0);
+  });
 });
