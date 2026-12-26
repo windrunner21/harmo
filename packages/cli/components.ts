@@ -68,6 +68,7 @@ export const components: Record<string, string[]> = {
   settings: ["Settings.tsx"],
   "showcase-card": ["ShowcaseCard.tsx"],
   sidebar: ["Sidebar.tsx"],
+  skeleton: ["Skeleton.tsx"],
   spinner: ["Spinner.tsx"],
   stat: ["Stat.tsx"],
   status: ["Status.tsx"],

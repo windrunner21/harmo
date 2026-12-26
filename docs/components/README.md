@@ -66,6 +66,7 @@ the same markup and does what the script would.
 | Settings List | [settings.md](settings.md) |
 | Showcase Card | [showcase-card.md](showcase-card.md) |
 | Sidebar | [sidebar.md](sidebar.md) |
+| Skeleton | [skeleton.md](skeleton.md) |
 | Spinner | [spinner.md](spinner.md) |
 | Stat | [stat.md](stat.md) |
 | Status | [status.md](status.md) |
@@ -229,7 +230,9 @@ Some components are built from others, so their files need company:
   | `data-variant` | Appearance | Button, Tag, Status, Tooltip, Card, Empty State, File Input |
   | `data-status` | `success`, `warning`, `info`, or `error` (Password Input's word and hint: no `info`); on a file, `uploading`, `done`, or `error` | Status, Banner, Meter, Password Input, Toast, File List |
   | `data-size` | `small` or `large` | Spinner; `small` on Button, Accordion, Empty State; `xsmall` on Button |
-  | `data-shape` | `circle`: round | Button |
+  | `data-shape` | `circle`: round; `text` on Skeleton | Button, Skeleton |
+  | `data-lines` | Multi-line text placeholder holding `.hskeleton-line` bars | Skeleton |
+  | `data-static` | No shimmer sweep | Skeleton |
   | `data-orientation` | `horizontal` on Field, `vertical` on Navigation Menu | Field, Navigation Menu |
   | `data-direction` | `back` on the chevrons, `up` or `down` on a trend | ChevronToArrow, Chevron, Stat |
   | `data-side` | Preferred or actual side; `end` puts a Table of Contents after the content | Tooltip, Popup, Table of Contents |

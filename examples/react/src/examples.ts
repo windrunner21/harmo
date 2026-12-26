@@ -61,6 +61,7 @@ import { examples as selectionBar } from "./components/selection-bar.tsx";
 import { examples as settings } from "./components/settings.tsx";
 import { examples as showcaseCard } from "./components/showcase-card.tsx";
 import { examples as sidebar } from "./components/sidebar.tsx";
+import { examples as skeleton } from "./components/skeleton.tsx";
 import { examples as spinner } from "./components/spinner.tsx";
 import { examples as stat } from "./components/stat.tsx";
 import { examples as status } from "./components/status.tsx";
@@ -147,6 +148,7 @@ export const components: Record<string, Record<string, ComponentType>> = {
   settings,
   "showcase-card": showcaseCard,
   sidebar,
+  skeleton,
   spinner,
   stat,
   status,

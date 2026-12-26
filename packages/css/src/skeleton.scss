@@ -1,0 +1,277 @@
+@use "shortcuts" as *;
+
+// Skeleton: a placeholder surface shaped like the content that's loading,
+// with a calm, GPU-composited shimmer, an inline wrapper (.hskeleton-wrap)
+// that preserves intrinsic dimensions and fades real content in on arrival,
+// and a region (.hskeleton-region) that dims stale data while it revalidates.
+$skeleton-background: var(
+  --hskeleton-color-background,
+  light-dark(
+    color-mix(in srgb, #{$color-text} 8%, transparent),
+    color-mix(in srgb, #{$color-text} 10%, transparent)
+  )
+);
+$skeleton-shimmer: var(
+  --hskeleton-color-shimmer,
+  light-dark(rgb(255 255 255 / 60%), rgb(255 255 255 / 7%))
+);
+$skeleton-duration: var(--hskeleton-duration, 1.6s);
+
+@mixin shimmer {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #{$skeleton-shimmer} 50%,
+    transparent 100%
+  );
+
+  transform: translateX(-100%);
+  animation: hskeleton-shimmer #{$skeleton-duration} cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.hskeleton {
+  position: relative;
+
+  display: block;
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+  inline-size: var(--hskeleton-width, 100%);
+  block-size: var(--hskeleton-height, 1rem);
+  max-inline-size: 100%;
+  overflow: hidden;
+
+  background-color: $skeleton-background;
+  border-radius: $border-radius;
+
+  pointer-events: none;
+  user-select: none;
+
+  &:not([data-lines], [data-static])::after {
+    @include shimmer;
+  }
+
+  &:not([data-lines], [data-static]):dir(rtl)::after {
+    transform: translateX(100%);
+    animation-name: hskeleton-shimmer-rtl;
+  }
+
+  // A line of text: 1em tall with vertical margin matching --harmo-font-line-height,
+  // so swapping in real copy causes no layout shift.
+  &[data-shape="text"] {
+    block-size: var(--hskeleton-height, 1em);
+    margin-block: calc((#{$font-line-height} - 1) * 0.5em);
+
+    border-radius: $border-radius-sm;
+  }
+
+  // Multiple text lines: a transparent flex column holding .hskeleton-line
+  // bars, with the last line shorter so copy looks organic.
+  &[data-lines] {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2xs;
+
+    block-size: auto;
+    margin-block: 0;
+    padding-block: calc((#{$font-line-height} - 1) * 0.5em);
+    overflow: visible;
+
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  // Round placeholder, defaulting to --harmo-avatar-size; setting only
+  // --hskeleton-width keeps it a circle.
+  &[data-shape="circle"] {
+    inline-size: var(--hskeleton-width, #{$avatar-size});
+    block-size: var(--hskeleton-height, var(--hskeleton-width, #{$avatar-size}));
+
+    border-radius: $border-radius-full;
+  }
+
+  // After &[data-lines] so hidden always wins over its display: flex.
+  &[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &:not([data-lines]) {
+      background-color: transparent;
+      border: 1px solid GrayText;
+
+      forced-color-adjust: none;
+    }
+
+    &::after {
+      display: none;
+
+      animation: none;
+    }
+  }
+}
+
+.hskeleton-line {
+  position: relative;
+
+  display: block;
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--hskeleton-height, 1em);
+  overflow: hidden;
+
+  background-color: $skeleton-background;
+  border-radius: $border-radius-sm;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:last-child:not(:first-child) {
+    inline-size: var(--hskeleton-last-line-width, 70%);
+  }
+
+  :where(.hskeleton:not([data-static])) > &::after {
+    @include shimmer;
+  }
+
+  :where(.hskeleton:not([data-static])) > &:dir(rtl)::after {
+    transform: translateX(100%);
+    animation-name: hskeleton-shimmer-rtl;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      display: none;
+
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    background-color: transparent;
+    border: 1px solid GrayText;
+
+    forced-color-adjust: none;
+
+    &::after {
+      display: none;
+
+      animation: none;
+    }
+  }
+}
+
+// Inline wrapper: keeps the wrapped content's exact footprint while
+// aria-busy="true", then reveals it with a single opacity fade when
+// aria-busy is removed. Mounted already loaded, content starts at opacity 1
+// with no replay fade.
+.hskeleton-wrap {
+  position: relative;
+
+  display: grid;
+
+  inline-size: var(--hskeleton-width, auto);
+  block-size: var(--hskeleton-height, auto);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.hskeleton-content {
+  grid-area: 1 / 1;
+
+  min-inline-size: 0;
+
+  opacity: 1;
+
+  transition: opacity $duration-normal $ease-out-cubic;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.hskeleton-wrap[aria-busy="true"] > .hskeleton-content {
+  visibility: hidden;
+  opacity: 0;
+
+  pointer-events: none;
+  user-select: none;
+
+  transition: none;
+}
+
+.hskeleton-overlay {
+  grid-area: 1 / 1;
+  z-index: 1;
+
+  inline-size: 100%;
+  block-size: 100%;
+  margin-block: 0;
+
+  &[data-shape="text"],
+  &[data-shape="circle"] {
+    inline-size: 100%;
+    block-size: 100%;
+    margin-block: 0;
+  }
+}
+
+.hskeleton-wrap:not([aria-busy="true"]) > .hskeleton-overlay {
+  display: none;
+}
+
+// Revalidation region: keeps stale data on screen while aria-busy="true"
+// (such as changing a filter with previous data kept), gently dimming it
+// without layout shift or blocking interaction.
+.hskeleton-region {
+  opacity: 1;
+
+  transition: opacity $duration-fast $ease-out-cubic;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[aria-busy="true"] {
+    opacity: var(--hskeleton-refreshing-opacity, 0.55);
+  }
+}
+
+@keyframes hskeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  65%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes hskeleton-shimmer-rtl {
+  0% {
+    transform: translateX(100%);
+  }
+
+  65%,
+  100% {
+    transform: translateX(-100%);
+  }
+}

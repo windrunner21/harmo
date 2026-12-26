@@ -87,6 +87,7 @@ Rules for using the React components (`@harmo-ui/react`):
 - [Selection Bar](docs/components/selection-bar.md): what's selected in a list and what can be done with it: a count, a way to deselect, then the actions
 - [Settings List](docs/components/settings.md): settings with a title, a description, and a control beside or under them
 - [Sidebar](docs/components/sidebar.md): an app's navigation down the side: groups of links with icons, collapsing to the icons alone, each named in a tooltip
+- [Skeleton](docs/components/skeleton.md): a placeholder shaped like content that's loading: standalone rect, text (single or multi-line), and circle bars with a GPU-composited shimmer, an inline wrapper (`loading`) that holds its child's footprint and fades it in on arrival with no initial replay fade, and `SkeletonRegion` (`refreshing`) that dims stale data while it revalidates
 - [Spinner](docs/components/spinner.md): a loading indicator, sized to match what is loading
 - [Stat](docs/components/stat.md): a number to watch, such as tickets today: its label, how it has changed, the number, and a caption, alone or as tiles on a tray
 - [Status](docs/components/status.md): what state something is in, such as a ticket or a campaign run

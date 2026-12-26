@@ -141,6 +141,15 @@ export {
   type SidebarSubItemProps,
   type SidebarSubProps,
 } from "./Sidebar.tsx";
+export {
+  Skeleton,
+  SkeletonRegion,
+  type SkeletonProps,
+  type SkeletonRegionProps,
+  type SkeletonShape,
+  type SkeletonStandaloneProps,
+  type SkeletonWrapperProps,
+} from "./Skeleton.tsx";
 export { Spinner, type SpinnerProps } from "./Spinner.tsx";
 export {
   Stat,

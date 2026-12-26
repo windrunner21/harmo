@@ -1,0 +1,160 @@
+<play-example title="Shapes" layout="stack">
+  <play-note>
+    Default rectangles, single and multi-line text bars matching
+    <code>--harmo-font-line-height</code>, and circles defaulting to
+    <code>--harmo-avatar-size</code>. Size each with
+    <code>--hskeleton-width</code> and <code>--hskeleton-height</code>.
+  </play-note>
+  <span class="hskeleton" style="--hskeleton-width: 100%; --hskeleton-height: 120px" aria-hidden="true"></span>
+  <span class="hskeleton" data-shape="text" style="--hskeleton-width: 60%" aria-hidden="true"></span>
+  <span class="hskeleton" data-shape="text" data-lines aria-hidden="true">
+    <span class="hskeleton-line"></span>
+    <span class="hskeleton-line"></span>
+    <span class="hskeleton-line"></span>
+  </span>
+  <div style="display: flex; align-items: center; gap: var(--harmo-space-sm)">
+    <span class="hskeleton" data-shape="circle" aria-hidden="true"></span>
+    <span class="hskeleton" data-shape="circle" style="--hskeleton-width: 32px; --hskeleton-height: 32px" aria-hidden="true"></span>
+  </div>
+</play-example>
+
+<play-example title="Static" layout="stack">
+  <play-note>
+    <code>data-static</code> turns off the shimmer sweep for calm, still
+    placeholders.
+  </play-note>
+  <span class="hskeleton" data-static style="--hskeleton-width: 100%; --hskeleton-height: 48px" aria-hidden="true"></span>
+  <span class="hskeleton" data-shape="text" data-lines data-static aria-hidden="true">
+    <span class="hskeleton-line"></span>
+    <span class="hskeleton-line"></span>
+  </span>
+</play-example>
+
+<play-example title="Wrapping content" layout="stack">
+  <play-note>
+    Wrap real content in <code>.hskeleton-wrap</code> with
+    <code>aria-busy="true"</code> to hold its exact footprint with zero layout
+    shift. Removing <code>aria-busy</code> reveals the content with a single
+    opacity fade; already-loaded content on the right mounts with no replay fade.
+  </play-note>
+  <div style="display: flex; flex-direction: column; gap: var(--harmo-space-xs); align-items: flex-start" data-example-skeleton-wrap>
+    <button class="hbutton" data-variant="secondary" data-size="small" type="button" data-example-skeleton-toggle>
+      <span class="hbutton-label">Reveal content</span>
+    </button>
+    <div style="inline-size: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--harmo-space-sm)">
+      <div class="hskeleton-wrap" aria-busy="true" data-example-skeleton-target>
+        <div class="hskeleton-content" inert aria-hidden="true">
+          <div class="hcard">
+            <div class="hstat">
+              <div class="hstat-header">
+                <div class="hstat-title">
+                  <h3 class="hstat-label">Open tickets</h3>
+                </div>
+                <span class="hstat-trend" data-direction="up">
+                  <play-icon name="trend-up"></play-icon>
+                  +12%
+                </span>
+              </div>
+              <p class="hstat-value">142</p>
+              <p class="hstat-caption">vs. last week</p>
+            </div>
+          </div>
+        </div>
+        <span class="hskeleton hskeleton-overlay" aria-hidden="true"></span>
+      </div>
+      <div class="hskeleton-wrap" data-example-skeleton-loaded>
+        <div class="hskeleton-content">
+          <div class="hcard">
+            <div class="hstat">
+              <div class="hstat-header">
+                <div class="hstat-title">
+                  <h3 class="hstat-label">Resolved today</h3>
+                </div>
+              </div>
+              <p class="hstat-value">38</p>
+              <p class="hstat-caption">Cached on mount</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</play-example>
+
+<play-example title="Revalidating a region" layout="stack">
+  <play-note>
+    When filters or pages revalidate with previous data kept, set
+    <code>aria-busy="true"</code> on <code>.hskeleton-region</code> to dim the
+    stale content gently without flashing back to skeletons or blocking clicks.
+  </play-note>
+  <div style="display: flex; flex-direction: column; gap: var(--harmo-space-xs); align-items: flex-start" data-example-skeleton-region>
+    <button class="hbutton" data-variant="secondary" data-size="small" type="button" data-example-region-toggle>
+      <span class="hbutton-label">Start refreshing</span>
+    </button>
+    <div class="hskeleton-region" style="inline-size: 100%" data-example-region-target>
+      <div class="hstat-group">
+        <div class="hstat">
+          <div class="hstat-header">
+            <div class="hstat-title">
+              <h3 class="hstat-label">Messages</h3>
+            </div>
+          </div>
+          <p class="hstat-value">12,480</p>
+          <p class="hstat-caption">Last 7 days</p>
+        </div>
+        <div class="hstat">
+          <div class="hstat-header">
+            <div class="hstat-title">
+              <h3 class="hstat-label">Response time</h3>
+            </div>
+          </div>
+          <p class="hstat-value">1m 42s</p>
+          <p class="hstat-caption">Median first reply</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</play-example>
+
+<play-example title="Dashboard compositions" layout="wide">
+  <play-note>
+    Skeletons stay visible on default tinted Cards as well as the page
+    background: a chart card, list rows, and an Account Menu loading row.
+  </play-note>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--harmo-space-sm)">
+    <div class="hcard" style="display: flex; flex-direction: column; gap: var(--harmo-space-xs)" aria-busy="true">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--harmo-space-xs)">
+        <span class="hskeleton" data-shape="text" style="--hskeleton-width: 7rem" aria-hidden="true"></span>
+        <span class="hskeleton" style="--hskeleton-width: 3.5rem; --hskeleton-height: 1.25rem" aria-hidden="true"></span>
+      </div>
+      <span class="hskeleton" style="--hskeleton-width: 6rem; --hskeleton-height: 2rem" aria-hidden="true"></span>
+      <span class="hskeleton" style="--hskeleton-width: 100%; --hskeleton-height: 160px" aria-hidden="true"></span>
+    </div>
+    <div class="hcard" style="display: flex; flex-direction: column; gap: var(--harmo-space-sm)" aria-busy="true">
+      <div style="display: flex; align-items: center; gap: var(--harmo-space-xs)">
+        <span class="hskeleton" data-shape="circle" style="--hskeleton-width: 32px; --hskeleton-height: 32px" aria-hidden="true"></span>
+        <span class="hskeleton" data-shape="text" data-lines style="flex: 1" aria-hidden="true">
+          <span class="hskeleton-line"></span>
+          <span class="hskeleton-line"></span>
+        </span>
+        <span class="hskeleton" style="--hskeleton-width: 3.5rem; --hskeleton-height: 1.375rem" aria-hidden="true"></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--harmo-space-xs)">
+        <span class="hskeleton" data-shape="circle" style="--hskeleton-width: 32px; --hskeleton-height: 32px" aria-hidden="true"></span>
+        <span class="hskeleton" data-shape="text" data-lines style="flex: 1" aria-hidden="true">
+          <span class="hskeleton-line"></span>
+          <span class="hskeleton-line"></span>
+        </span>
+        <span class="hskeleton" style="--hskeleton-width: 3.5rem; --hskeleton-height: 1.375rem" aria-hidden="true"></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--harmo-space-xs)">
+        <span class="hskeleton" data-shape="circle" style="--hskeleton-width: 32px; --hskeleton-height: 32px" aria-hidden="true"></span>
+        <span class="hskeleton" data-shape="text" data-lines style="flex: 1" aria-hidden="true">
+          <span class="hskeleton-line"></span>
+          <span class="hskeleton-line"></span>
+        </span>
+        <span class="hskeleton" style="--hskeleton-width: 3.5rem; --hskeleton-height: 1.375rem" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</play-example>

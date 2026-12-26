@@ -182,6 +182,13 @@ export type HarmoCustomProperty =
   | "--hsidebar-color-background"
   | "--hsidebar-inline-size"
   | "--hsidebar-toward-start"
+  | "--hskeleton-color-background"
+  | "--hskeleton-color-shimmer"
+  | "--hskeleton-duration"
+  | "--hskeleton-height"
+  | "--hskeleton-last-line-width"
+  | "--hskeleton-refreshing-opacity"
+  | "--hskeleton-width"
   | "--hspinner-appear"
   | "--hspinner-delay"
   | "--hspinner-duration"
@@ -412,6 +419,13 @@ declare module "react" {
     "--hsidebar-color-background"?: string | number;
     "--hsidebar-inline-size"?: string | number;
     "--hsidebar-toward-start"?: string | number;
+    "--hskeleton-color-background"?: string | number;
+    "--hskeleton-color-shimmer"?: string | number;
+    "--hskeleton-duration"?: string | number;
+    "--hskeleton-height"?: string | number;
+    "--hskeleton-last-line-width"?: string | number;
+    "--hskeleton-refreshing-opacity"?: string | number;
+    "--hskeleton-width"?: string | number;
     "--hspinner-appear"?: string | number;
     "--hspinner-delay"?: string | number;
     "--hspinner-duration"?: string | number;

@@ -183,6 +183,12 @@ const groups: CatalogGroup[] = [
           "How much of something on a fixed scale, such as password strength.",
       },
       {
+        slug: "skeleton",
+        title: "Skeleton",
+        purpose:
+          "A placeholder shaped like content that's loading, fading into the real UI on arrival and dimming stale regions while they revalidate.",
+      },
+      {
         slug: "spinner",
         title: "Spinner",
         purpose: "A loading indicator, sized to match what is loading.",
