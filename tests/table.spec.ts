@@ -113,6 +113,72 @@ onEachPlayground("table", () => {
     await expect(status).toHaveText("Opened Write the brief");
   });
 
+  test("a popover inside a clickable row keeps position: fixed and never flashes row height when measuring or closing", { tag: "@css" }, async ({ page }) => {
+    const container = await example(page, "table-rows-with-an-action");
+    const row = container.locator("tbody tr").first();
+    const result = await row.evaluate(async (tr) => {
+      const cell = tr.querySelector("td")!;
+      const trigger = document.createElement("button");
+      trigger.className = "hbutton";
+      trigger.type = "button";
+      trigger.textContent = "More";
+      trigger.setAttribute("popovertarget", "test-row-menu");
+      trigger.style.setProperty("anchor-name", "--test-row-menu");
+
+      const popup = document.createElement("div");
+      popup.className = "hpopup hdropdown-menu";
+      popup.id = "test-row-menu";
+      popup.popover = "auto";
+      popup.tabIndex = -1;
+      popup.style.setProperty("position-anchor", "--test-row-menu");
+      for (const label of ["Edit", "Duplicate", "Archive", "Delete"]) {
+        const item = document.createElement("button");
+        item.className = "hdropdown-menu-item";
+        item.type = "button";
+        item.textContent = label;
+        popup.append(item);
+      }
+      cell.append(trigger, popup);
+
+      const triggerPos = getComputedStyle(trigger).position;
+      const itemPos = getComputedStyle(popup.firstElementChild!).position;
+      const closedH = tr.getBoundingClientRect().height;
+      const closedPos = getComputedStyle(popup).position;
+
+      popup.setAttribute("data-measuring", "");
+      const measuringH = tr.getBoundingClientRect().height;
+      const measuringPos = getComputedStyle(popup).position;
+      popup.removeAttribute("data-measuring");
+
+      popup.showPopover();
+      const openH = tr.getBoundingClientRect().height;
+      const rect = popup.getBoundingClientRect();
+      popup.style.setProperty("--hpopup-pinned-top", `${rect.top}px`);
+      popup.style.setProperty("--hpopup-pinned-left", `${rect.left}px`);
+      popup.style.setProperty("--hpopup-pinned-width", `${rect.width}px`);
+      popup.style.setProperty("--hpopup-pinned-height", `${rect.height}px`);
+      popup.setAttribute("data-pinned", "");
+      popup.setAttribute("data-closing", "");
+      popup.hidePopover();
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      const closingH = tr.getBoundingClientRect().height;
+      const closingPos = getComputedStyle(popup).position;
+
+      popup.remove();
+      trigger.remove();
+      return { triggerPos, itemPos, closedH, closedPos, measuringH, measuringPos, openH, closingH, closingPos };
+    });
+
+    expect(result.triggerPos).toBe("relative");
+    expect(result.itemPos).toBe("static");
+    expect(result.closedPos).toBe("fixed");
+    expect(result.measuringPos).toBe("fixed");
+    expect(result.closingPos).toBe("fixed");
+    expect(result.measuringH).toBeCloseTo(result.closedH, 0);
+    expect(result.openH).toBeCloseTo(result.closedH, 0);
+    expect(result.closingH).toBeCloseTo(result.closedH, 0);
+  });
+
   test("selecting rows: named checkboxes, above the row's link, and the header follows", async ({ page }) => {
     const container = await example(page, "table-selecting-rows");
     const all = container.getByRole("checkbox", { name: "Select all tasks" });

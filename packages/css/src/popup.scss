@@ -12,6 +12,9 @@ $fallbacks-end: flip-block, flip-inline, flip-block flip-inline,
   --hpopup-slide: 12px;
   --hpopup-slide-direction: -1;
 
+  // Explicit, so an Author-origin rule such as a clickable table row's
+  // :where(...) never overrides the UA [popover] stylesheet's position: fixed.
+  position: fixed;
   inset: auto;
   position-area: block-end span-inline-end;
   // What the area implies, said outright: Firefox lines up a popup whose

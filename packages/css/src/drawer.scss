@@ -205,7 +205,6 @@
   grid-area: header;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
   column-gap: $space-md;
 
   padding: $space-sm $space-md;
@@ -242,12 +241,14 @@
   color: $color-text-secondary;
 }
 
-// Its icon, not its padding, lines up with the header's padding.
+// Its icon, not its padding, lines up with the title's first line and the
+// header's padding.
 .hdrawer-close {
   grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
+  grid-row: 1;
+  align-self: start;
 
+  margin-block: -3px;
   margin-inline-end: -7px;
 }
 

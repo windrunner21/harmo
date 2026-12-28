@@ -285,6 +285,38 @@ onEachPlayground("dialog", () => {
     expect(spacing).toEqual({ padding: "26px", description: "6px", header: "16px", actions: "10px", footer: "16px" });
   });
 
+  test("its close button aligns with the title, without an extra grid row when there's no description", async ({ page }) => {
+    const { dialog } = await openFrom(page, "dialog-long-content", "Read the terms");
+    const noDesc = await dialog.locator(".hdialog-header").evaluate((node) => {
+      const title = node.querySelector(".hdialog-title")!.getBoundingClientRect();
+      const close = node.querySelector(".hdialog-close")!.getBoundingClientRect();
+      return {
+        rows: getComputedStyle(node).gridTemplateRows.trim().split(/\s+/).length,
+        titleCenter: (title.top + title.bottom) / 2,
+        closeCenter: (close.top + close.bottom) / 2,
+      };
+    });
+    expect(noDesc.rows).toBe(1);
+    expect(noDesc.closeCenter).toBeCloseTo(noDesc.titleCenter, 0);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => isOpen(dialog)).toBe(false);
+    await settled(dialog);
+
+    const { dialog: withDesc } = await openFrom(page, "dialog-default", "Invite people");
+    const descAligned = await withDesc.locator(".hdialog-header").evaluate((node) => {
+      const title = node.querySelector(".hdialog-title")!.getBoundingClientRect();
+      const desc = node.querySelector(".hdialog-description")!.getBoundingClientRect();
+      const close = node.querySelector(".hdialog-close")!.getBoundingClientRect();
+      return {
+        titleCenter: (title.top + title.bottom) / 2,
+        closeCenter: (close.top + close.bottom) / 2,
+        descGap: desc.top - title.bottom,
+      };
+    });
+    expect(descAligned.closeCenter).toBeCloseTo(descAligned.titleCenter, 0);
+    expect(descAligned.descGap).toBeCloseTo(6, 0);
+  });
+
   test("on a phone, it has 16px padding and keeps 10px from the window's edges", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 600 });
     const { dialog } = await openFrom(page, "dialog-long-content", "Read the terms");

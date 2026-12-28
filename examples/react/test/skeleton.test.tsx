@@ -45,6 +45,33 @@ describe("Skeleton", () => {
     );
   });
 
+  test("wrapper width and height apply only while loading so loaded content is never constrained", () => {
+    const loading = renderToStaticMarkup(
+      <Skeleton loading={true} width="96px" height={20} style={{ alignSelf: "center" }}>
+        <span>Not enabled</span>
+      </Skeleton>,
+    );
+    expect(loading).toContain('style="align-self:center;--hskeleton-width:96px;--hskeleton-height:20px"');
+
+    const loadedWithStyle = renderToStaticMarkup(
+      <Skeleton loading={false} width="96px" height={20} style={{ alignSelf: "center" }}>
+        <span>Not enabled</span>
+      </Skeleton>,
+    );
+    expect(loadedWithStyle).toBe(
+      '<div class="hskeleton-wrap" style="align-self:center"><div class="hskeleton-content"><span>Not enabled</span></div></div>',
+    );
+
+    const loadedPlain = renderToStaticMarkup(
+      <Skeleton loading={false} width="96px">
+        <span>Not enabled</span>
+      </Skeleton>,
+    );
+    expect(loadedPlain).toBe(
+      '<div class="hskeleton-wrap"><div class="hskeleton-content"><span>Not enabled</span></div></div>',
+    );
+  });
+
   test("SkeletonRegion sets aria-busy only while refreshing", () => {
     expect(renderToStaticMarkup(<SkeletonRegion>Live</SkeletonRegion>)).toBe(
       '<div class="hskeleton-region">Live</div>',

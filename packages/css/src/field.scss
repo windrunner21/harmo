@@ -331,6 +331,6 @@ $chosen: ":is(.hcheckbox:is(:checked, :indeterminate), .hradio:checked)";
 // Anything interactive in the description, such as a link or a button, sits
 // above the stretched label, so a click on it lands on it rather than
 // checking the card.
-:where(#{$card} > .hfield-content > .hdescription) :is(a, button, input, select, textarea, [tabindex]) {
+:where(#{$card} > .hfield-content > .hdescription) :is(a, button, input, select, textarea, [tabindex]):not([popover], [popover] *, dialog, dialog *) {
   position: relative;
 }

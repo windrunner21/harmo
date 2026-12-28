@@ -191,10 +191,10 @@
 // dialog's padding.
 .hdialog-close {
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 1;
   align-self: start;
 
-  margin-block-start: -3px;
+  margin-block: -3px;
   margin-inline-end: -7px;
 }
 

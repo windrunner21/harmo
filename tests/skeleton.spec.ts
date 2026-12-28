@@ -123,6 +123,74 @@ onEachPlayground("skeleton", () => {
     expect(Math.round(afterBox.height)).toBe(Math.round(beforeBox.height));
   });
 
+  test("wrapper --hskeleton-width and --hskeleton-height constrain only while loading, leaving loaded content unconstrained", { tag: "@css" }, async ({ page }) => {
+    const container = await example(page, "skeleton-wrapping-content");
+    const result = await container.locator(".play-demo").evaluate((demo) => {
+      const host = document.createElement("div");
+      host.style.cssText = "display: flex; align-items: center; gap: 12px";
+
+      const wrap = document.createElement("div");
+      wrap.className = "hskeleton-wrap";
+      wrap.setAttribute("aria-busy", "true");
+      wrap.style.setProperty("--hskeleton-width", "96px");
+      wrap.style.setProperty("--hskeleton-height", "20px");
+      const content = document.createElement("div");
+      content.className = "hskeleton-content";
+      content.inert = true;
+      content.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      label.style.cssText = "display: inline-block; white-space: nowrap; inline-size: 200px; block-size: 28px";
+      label.textContent = "Not enabled — upgrade plan";
+      content.append(label);
+      const overlay = document.createElement("span");
+      overlay.className = "hskeleton hskeleton-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      wrap.append(content, overlay);
+
+      // Empty content while loading should still get a non-zero default height.
+      const emptyWrap = document.createElement("div");
+      emptyWrap.className = "hskeleton-wrap";
+      emptyWrap.setAttribute("aria-busy", "true");
+      emptyWrap.style.setProperty("--hskeleton-width", "96px");
+      const emptyContent = document.createElement("div");
+      emptyContent.className = "hskeleton-content";
+      const emptyOverlay = document.createElement("span");
+      emptyOverlay.className = "hskeleton hskeleton-overlay";
+      emptyOverlay.setAttribute("aria-hidden", "true");
+      emptyWrap.append(emptyContent, emptyOverlay);
+
+      host.append(wrap, emptyWrap);
+      demo.append(host);
+
+      const busyBox = wrap.getBoundingClientRect();
+      const overlayBox = overlay.getBoundingClientRect();
+      const emptyBox = emptyWrap.getBoundingClientRect();
+
+      wrap.removeAttribute("aria-busy");
+      content.inert = false;
+      content.removeAttribute("aria-hidden");
+      const loadedBox = wrap.getBoundingClientRect();
+
+      host.remove();
+      return {
+        busyW: Math.round(busyBox.width),
+        busyH: Math.round(busyBox.height),
+        overlayW: Math.round(overlayBox.width),
+        overlayH: Math.round(overlayBox.height),
+        emptyW: Math.round(emptyBox.width),
+        emptyH: Math.round(emptyBox.height),
+        loadedW: Math.round(loadedBox.width),
+        loadedH: Math.round(loadedBox.height),
+      };
+    });
+
+    expect([result.busyW, result.busyH]).toEqual([96, 20]);
+    expect([result.overlayW, result.overlayH]).toEqual([96, 20]);
+    expect([result.emptyW, result.emptyH]).toEqual([96, 16]);
+    expect(result.loadedW).toBe(200);
+    expect(result.loadedH).toBe(28);
+  });
+
   test("SkeletonRegion dims stale content to 0.55 over 150ms while refreshing and keeps it interactive", async ({ page }) => {
     const container = await example(page, "skeleton-revalidating-a-region");
     const toggle = container.getByRole("button", { name: "Start refreshing" });

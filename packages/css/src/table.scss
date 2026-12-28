@@ -73,8 +73,10 @@
 
 // Anything else in the row that can be used sits above that, and so does the
 // cell of a row's checkbox, so a press just beside the box doesn't open the
-// row. Without any weight, so an app's own positioning of it wins.
-:where(.htable > tbody > tr:has(.htable-row-link) :is(a, button, input, select, textarea, label, [tabindex]):not(.htable-row-link)),
+// row. Popovers and dialogs live in the top layer, so neither they nor what's
+// inside them take relative positioning here. Without any weight, so an app's
+// own positioning of it wins.
+:where(.htable > tbody > tr:has(.htable-row-link) :is(a, button, input, select, textarea, label, [tabindex]):not(.htable-row-link, [popover], [popover] *, dialog, dialog *)),
 :where(.htable > tbody > tr:has(.htable-row-link) > .htable-select) {
   position: relative;
   z-index: 1;

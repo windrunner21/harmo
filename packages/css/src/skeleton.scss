@@ -177,16 +177,23 @@ $skeleton-duration: var(--hskeleton-duration, 1.6s);
 }
 
 // Inline wrapper: keeps the wrapped content's exact footprint while
-// aria-busy="true", then reveals it with a single opacity fade when
-// aria-busy is removed. Mounted already loaded, content starts at opacity 1
-// with no replay fade.
+// aria-busy="true" (or --hskeleton-width/--hskeleton-height when set), then
+// reveals it unconstrained with a single opacity fade when aria-busy is
+// removed. Mounted already loaded, content starts at opacity 1 with no replay
+// fade.
 .hskeleton-wrap {
   position: relative;
 
   display: grid;
 
-  inline-size: var(--hskeleton-width, auto);
-  block-size: var(--hskeleton-height, auto);
+  &[aria-busy="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+
+    inline-size: var(--hskeleton-width, auto);
+    block-size: var(--hskeleton-height, auto);
+    overflow: hidden;
+  }
 
   &[hidden] {
     display: none;
@@ -235,6 +242,21 @@ $skeleton-duration: var(--hskeleton-duration, 1.6s);
 
 .hskeleton-wrap:not([aria-busy="true"]) > .hskeleton-overlay {
   display: none;
+}
+
+// When wrapping content that isn't rendered yet (empty children while loading),
+// give the overlay the same default block size as a standalone .hskeleton so
+// the placeholder doesn't collapse to 0px tall.
+.hskeleton-wrap[aria-busy="true"]:has(> .hskeleton-content:empty) > .hskeleton-overlay {
+  min-block-size: var(--hskeleton-height, 1rem);
+
+  &[data-shape="text"] {
+    min-block-size: var(--hskeleton-height, 1em);
+  }
+
+  &[data-shape="circle"] {
+    min-block-size: var(--hskeleton-height, var(--hskeleton-width, #{$avatar-size}));
+  }
 }
 
 // Revalidation region: keeps stale data on screen while aria-busy="true"

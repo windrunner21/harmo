@@ -292,6 +292,47 @@ onEachPlayground("drawer", () => {
     });
   });
 
+  test("its close button aligns with the title, without an extra grid row when there's no description", async ({ page }) => {
+    const { drawer } = await openFrom(page, "drawer-default", "New quick reply");
+    const header = drawer.locator(".hdrawer-header");
+    const noDesc = await header.evaluate((node) => {
+      const title = node.querySelector(".hdrawer-title")!.getBoundingClientRect();
+      const close = node.querySelector(".hdrawer-close")!.getBoundingClientRect();
+      const box = node.getBoundingClientRect();
+      const border = parseFloat(getComputedStyle(node).borderBottomWidth);
+      return {
+        rows: getComputedStyle(node).gridTemplateRows.trim().split(/\s+/).length,
+        titleCenter: (title.top + title.bottom) / 2,
+        closeCenter: (close.top + close.bottom) / 2,
+        topSpace: title.top - box.top,
+        bottomSpace: box.bottom - border - title.bottom,
+      };
+    });
+    expect(noDesc.rows).toBe(1);
+    expect(noDesc.closeCenter).toBeCloseTo(noDesc.titleCenter, 0);
+    expect(noDesc.topSpace).toBeCloseTo(noDesc.bottomSpace, 0);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => isOpen(drawer)).toBe(false);
+    await settled(drawer);
+
+    await page
+      .locator("#template-drawer .hdrawer-description")
+      .evaluate((node) => node.append(" Wrapping to a second line should keep the close button aligned with the title."));
+    const { drawer: withDesc } = await openFrom(page, "drawer-with-an-aside", "Edit template");
+    const descAligned = await withDesc.locator(".hdrawer-header").evaluate((node) => {
+      const title = node.querySelector(".hdrawer-title")!.getBoundingClientRect();
+      const desc = node.querySelector(".hdrawer-description")!.getBoundingClientRect();
+      const close = node.querySelector(".hdrawer-close")!.getBoundingClientRect();
+      return {
+        titleCenter: (title.top + title.bottom) / 2,
+        closeCenter: (close.top + close.bottom) / 2,
+        descGap: desc.top - title.bottom,
+      };
+    });
+    expect(descAligned.closeCenter).toBeCloseTo(descAligned.titleCenter, 0);
+    expect(descAligned.descGap).toBeCloseTo(6, 0);
+  });
+
   test("on a narrow window, the aside goes below the body, and the header and footer stay put as it scrolls", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 480 });
     const { drawer } = await openFrom(page, "drawer-with-an-aside", "Edit template");

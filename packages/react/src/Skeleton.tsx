@@ -63,7 +63,7 @@ export const Skeleton = (props: SkeletonProps) => {
         {...rest}
         className={withClass("hskeleton-wrap", className)}
         aria-busy={loading || rest["aria-busy"] || undefined}
-        style={withSize(style, width, height)}
+        style={loading ? withSize(style, width, height) : style}
       >
         <div
           className="hskeleton-content"

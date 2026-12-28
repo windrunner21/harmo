@@ -67,7 +67,7 @@ previous data kept on screen):
 | `data-static` | Disables the shimmer sweep |
 | `aria-busy="true"` on `.hskeleton-wrap` | Shows `.hskeleton-overlay` over the wrapped content's footprint; removing it fades `.hskeleton-content` in |
 | `aria-busy="true"` on `.hskeleton-region` | Dims the region to `--hskeleton-refreshing-opacity` (0.55) while keeping controls interactive |
-| `--hskeleton-width`, `--hskeleton-height` | Inline and block size of the placeholder or wrapper |
+| `--hskeleton-width`, `--hskeleton-height` | Inline and block size of the placeholder; on `.hskeleton-wrap`, applies only while `aria-busy="true"` so loaded content sizes naturally |
 | `--hskeleton-color-background` | Placeholder surface color; translucent neutral tint over `--harmo-color-text` by default so it stays visible on both `--harmo-color-background` and tinted [Cards](card.md) |
 | `--hskeleton-color-shimmer` | Sheen highlight color |
 | `--hskeleton-duration` | Shimmer loop length: `1.6s` |
@@ -125,7 +125,7 @@ them in when `loading` flips from `true` to `false`. `<SkeletonRegion>` renders
 | Prop | Effect |
 | --- | --- |
 | `shape` | `"rect"` (default), `"text"`, or `"circle"` |
-| `width`, `height` | Size (`number` in px, or any CSS length); sets `--hskeleton-width` and `--hskeleton-height` |
+| `width`, `height` | Size (`number` in px, or any CSS length); sets `--hskeleton-width` and `--hskeleton-height` (in wrapper mode, only while `loading` is `true` so loaded content isn't constrained) |
 | `lines` | Number of text lines (`shape="text"`, standalone only); renders `.hskeleton-line` children with a shorter last line |
 | `animated` | Shimmer sweep, `true` by default; `false` sets `data-static` |
 | `loading` | Enables wrapper mode around `children`: shows the skeleton overlay while `true` and fades children in when it flips to `false` |
