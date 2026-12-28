@@ -154,8 +154,8 @@ version, so the CLI copies the code of the packages with its version.
    `README.md`, `packages/css/README.md`, and `packages/js/README.md`. In `CHANGELOG.md`, move what's
    under Unreleased to a new section for the version, with the date and a
    one-line summary under its heading, and update the links at the end.
-   Packing copies the changelog into each package, for npm and for the
-   website's changelog page.
+   Packing copies `CHANGELOG.md` and `llms.txt` into each package, for npm,
+   offline coding agents, and the website's changelog page.
    `mise.toml` names Bun and Node at exact versions, so CI runs what was
    tested; to move to newer ones, change them there on purpose, before the
    checks in step 2.

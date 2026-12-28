@@ -1,6 +1,6 @@
 {
        "name": "harmo-ui",
-       "version": "0.9.4",
+       "version": "0.9.5",
        "description": "Copy Harmo's components and styles into your project, and make them yours.",
        "license": "MIT",
        "author": "Imran Hajiyev",
@@ -25,13 +25,14 @@
        "files": [
               "dist",
               "registry",
-              "CHANGELOG.md"
+              "CHANGELOG.md",
+              "llms.txt"
        ],
        "engines": {
               "node": ">=20"
        },
        "scripts": {
-              "prepack": "cp ../../CHANGELOG.md CHANGELOG.md && mise run build:cli"
+              "prepack": "cp ../../CHANGELOG.md CHANGELOG.md && cp ../../llms.txt llms.txt && mise run build:cli"
        },
        "devDependencies": {
               "@dnd-kit/core": "6.3.1",

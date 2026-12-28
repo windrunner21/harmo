@@ -8,6 +8,59 @@ minor version may change an API, and says how to upgrade when it does.
 
 ## [Unreleased]
 
+## [0.9.5] - 2026-12-28
+
+Bug fixes for `Drawer`/`Dialog` close button alignment, `Popup` row-height
+flashes inside clickable `DataTable` rows, and `Skeleton` wrapper sizing after
+loading finishes, plus offline `llms.txt` bundled in every published package.
+
+### Added
+
+- **Offline `llms.txt` in npm packages**: all four published packages
+  (`@harmo-ui/css`, `@harmo-ui/js`, `@harmo-ui/react`, and `harmo-ui`) now
+  bundle Harmo's `llms.txt` index on pack, so coding agents can read Harmo's
+  rules and component summaries offline directly from `node_modules`.
+
+### Fixed
+
+- **Drawer & Dialog**: moved `.hdrawer-close` and `.hdialog-close` from
+  `grid-row: 1 / span 2` to `grid-row: 1; align-self: start; margin-block: -3px`
+  (and removed `align-items: center` on `.hdrawer-header`). Without a
+  description, the header now has a single grid row instead of allocating a
+  phantom second row, centering the title and close button symmetrically; with a
+  multi-line description, `Drawer`'s close button stays aligned with the title's
+  first line just like `Dialog`'s.
+
+  ```html preview
+  <header class="hdrawer-header" style="inline-size: 24rem; border: 1px solid var(--harmo-color-border); border-radius: var(--harmo-border-radius)">
+    <h2 class="hdrawer-title">New quick reply</h2>
+    <button class="hbutton hdrawer-close" data-variant="tertiary" type="button" aria-label="Close">
+      <svg class="hicon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" />
+      </svg>
+    </button>
+  </header>
+  ```
+
+- **Popup, DataTable & Field**: declared `position: fixed` explicitly on
+  `.hpopup` and excluded `[popover]`, `[popover] *`, `dialog`, and `dialog *`
+  from clickable table rows' (`table.scss`) and checkbox/radio card
+  descriptions' (`field.scss`) descendant elevation rules. Closing a
+  `DropdownMenu` or `Popup` inside a clickable `DataTable` row no longer falls
+  back to `position: relative` and flashes row height during `data-measuring`
+  and `data-closing`.
+- **Skeleton**: scoped `.hskeleton-wrap`'s `--hskeleton-width` and
+  `--hskeleton-height` sizing strictly to `[aria-busy="true"]` (and omitted them
+  in `<Skeleton>` when `loading={false}`), so loaded content sizes naturally
+  instead of staying constrained to the placeholder width. Empty loading
+  wrappers now also keep a non-zero default overlay height.
+
+  ```tsx preview="skeleton/Wrapping content"
+  <Skeleton loading={isLoading} width="96px" height={20}>
+    <Status>{status}</Status>
+  </Skeleton>
+  ```
+
 ## [0.9.4] - 2026-12-27
 
 A new `Skeleton` loading primitive (with smooth loaded reveal and revalidation
@@ -3345,7 +3398,8 @@ CSS and React, and `npx harmo-ui add`.
 - `harmo-ui`: `npx harmo-ui add <component>`, which copies components, with
   their styles and what they need, into a project.
 
-[Unreleased]: https://github.com/windrunner21/harmo/compare/v0.9.4...HEAD
+[Unreleased]: https://github.com/windrunner21/harmo/compare/v0.9.5...HEAD
+[0.9.5]: https://github.com/windrunner21/harmo/compare/v0.9.4...v0.9.5
 [0.9.4]: https://github.com/windrunner21/harmo/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/windrunner21/harmo/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/windrunner21/harmo/compare/v0.9.1...v0.9.2

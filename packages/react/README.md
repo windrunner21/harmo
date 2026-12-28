@@ -64,6 +64,7 @@ with no cast:
 - [Components](https://github.com/windrunner21/harmo/blob/master/docs/components/README.md):
   each one's props, under its React section
 - [Theming](https://github.com/windrunner21/harmo#theming)
+- `llms.txt` is bundled in this package for offline coding agents
 
 Harmo is at `0.x`, so its APIs may still change between releases.
 

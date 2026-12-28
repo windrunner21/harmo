@@ -80,6 +80,7 @@ not values, so the page still needs `tokens.css`, or `index.css`, loaded once.
 - [Components](https://github.com/windrunner21/harmo/blob/master/docs/components/README.md):
   the markup, options, and tokens of each one
 - [Theming](https://github.com/windrunner21/harmo#theming)
+- `llms.txt` is bundled in this package for offline coding agents
 
 Harmo is at `0.x`, so its APIs may still change between releases.
 

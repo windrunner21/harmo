@@ -7,8 +7,9 @@ blob-report/
 all-blob-reports/
 packages/cli/registry/
 packages/cli/test-output/
-# Copied from the root CHANGELOG.md when a package is packed.
+# Copied from the root CHANGELOG.md and llms.txt when a package is packed.
 packages/*/CHANGELOG.md
+packages/*/llms.txt
 mise.local.toml
 .DS_Store
 
