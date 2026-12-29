@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import { clickAt, example, onEachPlayground, rendered, test } from "./playgrounds.ts";
+import { clickAt, example, onEachPlayground, pointAt, ready, rendered, test } from "./playgrounds.ts";
 
 // What docs/patterns/kanban.md says: each column shows its count, and an
 // Empty State while it has no cards; a card is dragged to another column with
@@ -206,14 +206,25 @@ onEachPlayground("kanban", () => {
   });
 
   test("while a card's move saves, it can't move again: its menu's moves are disabled until the answer", async ({ page }) => {
+    // On a clock that pauses right as the move starts saving, so the 600ms
+    // fake save doesn't finish before the menu reopens on a slow CI runner.
+    await page.clock.install();
+    await page.reload();
+    await ready(page);
     const board = (await example(page, "kanban-support-tickets")).getByRole("region", { name: "Support tickets" });
     const card = board.locator(".hkanban-item").filter({ hasText: "Can't change my delivery window" });
     const menu = await openMenu(board, "Ticket 1039, Can't change my delivery window");
-    await clickAt(page, menu.getByRole("menuitem", { name: "Move to Waiting on customer" }));
+    const move = menu.getByRole("menuitem", { name: "Move to Waiting on customer" });
+    await expect(move).toBeVisible();
+    await pointAt(page, move);
+    await page.clock.pauseAt(Date.now() + 1000);
+    await page.mouse.down();
+    await page.mouse.up();
     await expect(card).toHaveAttribute("aria-busy", "true");
     const again = await openMenu(board, "Ticket 1039, Can't change my delivery window");
     await expect(again.getByRole("menuitem", { name: "Move to Resolved" })).toBeDisabled();
     await page.keyboard.press("Escape");
+    await page.clock.resume();
     await expect(card).not.toHaveAttribute("aria-busy");
     await expect(cardsIn(board, "Open")).toContainText(["Can't change my delivery window"]);
     const after = await openMenu(board, "Ticket 1039, Can't change my delivery window");
@@ -221,15 +232,24 @@ onEachPlayground("kanban", () => {
   });
 
   test("a status chosen in the Drawer can't be chosen again as it saves; one that doesn't save comes back, and the field says why", async ({ page }) => {
+    await page.clock.install();
+    await page.reload();
+    await ready(page);
     const board = (await example(page, "kanban-support-tickets")).getByRole("region", { name: "Support tickets" });
     await board.getByRole("button", { name: "Can't change my delivery window", exact: true }).click();
     const drawer = page.getByRole("dialog", { name: "Can't change my delivery window" });
     const status = drawer.getByRole("combobox", { name: "Status" });
     await status.click();
-    await clickAt(page, drawer.getByRole("option", { name: "Waiting on customer" }));
+    const option = drawer.getByRole("option", { name: "Waiting on customer" });
+    await expect(option).toBeVisible();
+    await pointAt(page, option);
+    await page.clock.pauseAt(Date.now() + 1000);
+    await page.mouse.down();
+    await page.mouse.up();
     await expect(countOf(board, "Waiting on customer")).toHaveText("2");
     // Until the answer, it can't be chosen again.
     await expect(status).toBeDisabled();
+    await page.clock.resume();
     await expect(countOf(board, "Waiting on customer")).toHaveText("1");
     await expect(status).toBeEnabled();
     await expect(status).toHaveText("Open");

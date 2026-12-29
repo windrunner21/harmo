@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { example, onEachPlayground, test } from "./playgrounds.ts";
+import { example, onEachPlayground, settled, test } from "./playgrounds.ts";
 
 // What docs/patterns/headers.md says: a site's header shows its menu and
 // actions, or, 640px wide or less, a menu button that slides them in under
@@ -80,6 +80,7 @@ onEachPlayground("headers", () => {
     const before = await order.boundingBox();
     await menu.getByRole("button", { name: "Recipes" }).click();
     await expect(menu.getByRole("link", { name: "For a crowd" })).toBeVisible();
+    await settled(menu.getByRole("link", { name: "For a crowd" }), ".hnavigation-menu-content");
     await expect.poll(() => menu.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
     await menu.evaluate((element) => element.scrollTo(0, element.scrollHeight));
     await expect(menu.getByRole("link", { name: "Help" })).toBeInViewport();
